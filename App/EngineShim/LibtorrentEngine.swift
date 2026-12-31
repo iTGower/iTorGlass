@@ -613,7 +613,7 @@ actor LibtorrentEngine: TorrentEngine {
     }
 
     private func waitForPause(id: UUID, generation: UUID) async throws -> Bool {
-        let deadline = ContinuousClock.now + .seconds(2)
+        let deadline = ContinuousClock.now + .seconds(12)
         repeat {
             try Task.checkCancellation()
             guard let current = attachments[id], current.generation == generation, current.attached else {
@@ -626,7 +626,7 @@ actor LibtorrentEngine: TorrentEngine {
     }
 
     private func waitForRelease(id: UUID, generation: UUID) async throws {
-        let deadline = ContinuousClock.now + .seconds(2)
+        let deadline = ContinuousClock.now + .seconds(12)
         repeat {
             guard let pending = await unresolvedPayloadWriterIDs(), attachments[id]?.generation == generation
             else { break }
