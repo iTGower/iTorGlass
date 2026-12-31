@@ -1,4 +1,4 @@
-# Shatl behavior guide
+# iTor behavior guide
 
 This guide contains the feature-specific requirements, shared consumers and
 regression evidence referenced by [AGENTS.md](../../AGENTS.md). These requirements
@@ -576,7 +576,7 @@ Use manual recording for real gestures or the 75-second automatic replay
 (5 s warmup, 15 s standing, 10 s slow, 10 s standing, 10 s sweeps,
 5 s standing, 10 s simulated deceleration, 10 s standing). Do not touch
 the list during replay. The optional body counters measure evaluations,
-not draws. Stop before changing configuration. Results in Shatl Logs /
+not draws. Stop before changing configuration. Results in iTor Logs /
 Performance include summary.json, timeline.csv and report.md. Held seconds
 sample the conductor's full numeric hold. In staged and visible modes the background-only
 cooldown is excluded. The waiting
@@ -829,7 +829,7 @@ Also read [metrics](#metrics-and-transfer-limits) for external speed formatting 
   changes take effect immediately. Menu-bar speeds follow their own controller.
 
 - Dock badge appearance (`DockIconAppearance`): follows macOS icon style,
-  independently of Shatl's theme. Missing `AppleIconAppearanceTheme` means
+  independently of iTor's theme. Missing `AppleIconAppearanceTheme` means
   light icons even on a dark desktop; Automatic follows `AppleInterfaceStyle`.
   Clear Light and Clear Dark both use light plates (the dark token variant),
   including Clear Automatic. Their distinct icon styles still trigger a redraw.
@@ -880,7 +880,7 @@ Also read [metrics](#metrics-and-transfer-limits) for external speed formatting 
   Equal states retain the existing image. Hiding clears its image key;
   no image cache outlives the display or retains a button.
   AppKit supplies wallpaper contrast and pressed colours,
-  independently of Shatl's theme and the Dock icon style. The app owns the
+  independently of iTor's theme and the Dock icon style. The app owns the
   controller so closing the window keeps updates alive; only a live launch
   connects it. The simple native menu acts through AppStore without changing
   the selection. Settings → Display → Total speeds stores one
@@ -1476,7 +1476,7 @@ have their own rules. Neither authorizes deleting downloaded files.
   Retain the files of any unconfirmed member, including entries shared
   with another member. A writer without a known destination can block
   the batch. Match the attempt and attachment through release. The engine
-  need not report per-file byte counts for deletion. Only Shatl's payload
+  need not report per-file byte counts for deletion. Only iTor's payload
   service may remove selected files. Never request `delete_files`.
 - The one engine cleanup allowed after a direct, confirmed removal from the
   list is `delete_partfile`. This applies to list-only, automatic and manual
@@ -1733,7 +1733,7 @@ have their own rules. Neither authorizes deleting downloaded files.
 
 - Original-file removal trace is opt-in per diagnostic Debug bundle via
   ShatlOriginalRemovalDiagnostics in Info.plist, not a persisted user preference.
-  OriginalTorrentTrace writes to ~/Library/Logs/Shatl/Shatl Original Removal.log
+  OriginalTorrentTrace writes to ~/Library/Logs/iTor/Shatl Original Removal.log
   (256 KiB rotation), never Downloads, so logging does not influence folder TCC.
   It logs comparison booleans, flags and whitelisted error domains/codes only;
   names, paths, content hashes and NSError userInfo are prohibited. Source tokens
@@ -1782,7 +1782,7 @@ and [messages](#messages-and-brand-marks) where the operation affects them.
   existing retry-save action. No new list commands begin during preparation.
 
 - Before SwiftUI starts, a live process must acquire the data folder’s
-  `Shatl.lock`. A second copy hands its launch to the owner, or waits for a
+  `iTor.lock`. A second copy hands its launch to the owner, or waits for a
   closing owner. If macOS cannot create, open or lock the file, the process
   shows a localized notice and exits before constructing the runtime. After
   access is restored, the next launch opens the existing session.
@@ -2069,7 +2069,7 @@ Popover locale handling is in `App/UI/Views/Shared/LocalizedPopover.swift`;
   The star keeps fill and outline on the same live contour and crossfades
   their opacity with cardState; scope that animation to opacity so the
   TimelineView-driven morph is not retimed or restarted.
-  In About, “Shatl” appears beside Licences under the logomark, after the choice
+  In About, “iTor” appears beside Licences under the logomark, after the choice
   has held for one second. This static name uses the bundled Square Bot Sans at
   18 pt, weight 600 and width 120. The
   wordmark's colours (`Colors.Wordmark`: four hues, grey in monochrome, the macOS accent
@@ -2115,7 +2115,7 @@ Also read the relevant component section before changing a shared token or anima
 
 - Endless motion runs only while it can be seen. A closed window is often
   hidden, not taken apart (Settings, the main window with an empty list),
-  and motion in it went on at 60 Hz until Shatl quit: the speedometers took
+  and motion in it went on at 60 Hz until iTor quit: the speedometers took
   about a tenth of a core, the wordmark more (measured in November 2026).
   `WindowVisibilityReader` and, in Settings, `shatlTabIsShown` say
   whether a view is seen. A `repeatForever` goes through `EndlessSwing`,
