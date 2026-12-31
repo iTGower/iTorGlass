@@ -25,7 +25,9 @@
 
 <p align="center">
   <img src=".github/assets/itor-screen-main.png" width="49%" alt="iTor main window with frosted-glass sidebar" />
-  <img src=".github/assets/itor-screen-inspector.png" width="49%" alt="iTor torrent file inspector sheet" />
+  <img src=".github/assets/itor-screen-inspector.png" width="49%" alt="iTor torrent file inspector sheet" /><br/>
+  <img src=".github/assets/itor-screen-create.png" width="49%" alt="iTor built-in torrent creator" />
+  <img src=".github/assets/itor-screen-settings.png" width="49%" alt="iTor frosted-glass settings window" />
 </p>
 
 ## What's New in v1.1.0
