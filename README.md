@@ -1,4 +1,3 @@
-![Downloads](https://img.shields.io/github/downloads/ITGower/iTorGlass/total?style=flat&label=Downloads)
 <p align="center">
   <img src=".github/assets/itor-icon.png" width="128" height="128" alt="iTor app icon" />
 </p>
@@ -51,9 +50,9 @@
 ## Installation
 
 1. Download **`iTor-1.1.0.dmg`** from the [Releases](https://https://github.comiTGower/iTorGlass/releases) page.
+![Downloads](https://img.shields.io/github/downloads/ITGower/iTorGlass/total?style=flat&label=Downloads)
 2. Open the disk image and drag **iTor** into your **Applications** folder.
 3. Because **iTor** is distributed without Apple Developer notarization, on first launch click **Done** in the Gatekeeper dialog, open **System Settings → Privacy &amp; Security**, and click **Open Anyway**.
-
 ## Requirements &amp; Building from Source
 
 - **Runtime:** Mac with **Apple Silicon or Intel** processor running **macOS 15.6 (Sequoia) or later**.
