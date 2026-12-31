@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://https://github.comiTGower/iTorGlass/releases/latest">Download the latest release (v1.1.0)</a>
+  <a href="https://https://github.comiTGower/iTorGlass/releases">Download the latest release (v1.1.0)</a>
 </p>
 
 <p align="center">
