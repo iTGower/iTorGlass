@@ -24,7 +24,8 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/itor-hero.png" alt="iTor showing active downloads and frosted glass sidebar on macOS" />
+  <img src=".github/assets/itor-screen-main.png" width="49%" alt="iTor main window with frosted-glass sidebar" />
+  <img src=".github/assets/itor-screen-inspector.png" width="49%" alt="iTor torrent file inspector sheet" />
 </p>
 
 ## What's New in v1.1.0
