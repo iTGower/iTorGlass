@@ -1,0 +1,575 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4FF6C5BE2F72FAAA0008033E /* Localizable.strings in Sources */ = {isa = PBXBuildFile; fileRef = 4FF6C5BD2F72FAAA0008033E /* Localizable.strings */; };
+		50C000112FF1000000000011 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 50C000012FF1000000000001 /* LICENSE */; };
+		50C000122FF1000000000012 /* THIRD-PARTY-NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = 50C000022FF1000000000002 /* THIRD-PARTY-NOTICES.md */; };
+		50C000132FF1000000000013 /* Licenses in Resources */ = {isa = PBXBuildFile; fileRef = 50C000032FF1000000000003 /* Licenses */; };
+		539C5E7930C5482F00A21186 /* AppIconRelease.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E7830C5482F00A21186 /* AppIconRelease.icon */; };
+		539C5E7A30C5482F00A21186 /* AppIconRelease.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E7830C5482F00A21186 /* AppIconRelease.icon */; };
+		539C5E7E30C58A5600A21186 /* AppIconReleaseThin.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E7D30C58A5600A21186 /* AppIconReleaseThin.icon */; };
+		539C5E7F30C58A5600A21186 /* AppIconReleaseThin.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E7D30C58A5600A21186 /* AppIconReleaseThin.icon */; };
+		539C5E8130C58B3900A21186 /* AppIconDebug.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E8030C58B3900A21186 /* AppIconDebug.icon */; };
+		539C5E8230C58B3900A21186 /* AppIconDebug.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E8030C58B3900A21186 /* AppIconDebug.icon */; };
+		539C5E8430C58BC400A21186 /* DocumentIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E8330C58BC400A21186 /* DocumentIcon.icon */; };
+		539C5E8530C58BC400A21186 /* DocumentIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E8330C58BC400A21186 /* DocumentIcon.icon */; };
+		53D0368430CB1E5800FEFEF1 /* AppIconDebug.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E8030C58B3900A21186 /* AppIconDebug.icon */; };
+		53D0368530CB1E5800FEFEF1 /* DocumentIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E8330C58BC400A21186 /* DocumentIcon.icon */; };
+		53D0368630CB1E5800FEFEF1 /* AppIconRelease.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E7830C5482F00A21186 /* AppIconRelease.icon */; };
+		53D0368730CB1E5800FEFEF1 /* AppIconReleaseThin.icon in Resources */ = {isa = PBXBuildFile; fileRef = 539C5E7D30C58A5600A21186 /* AppIconReleaseThin.icon */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		50A0A001B4B3130000AAA001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4FBD3B6C2F5EA8CF000486BA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4FBD3B732F5EA8CF000486BA;
+			remoteInfo = Shatl;
+		};
+		B70D60011AAC1000000BB001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4FBD3B6C2F5EA8CF000486BA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4FBD3B732F5EA8CF000486BA;
+			remoteInfo = Shatl;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		4F1F71AB2F79837E00EB7B05 /* Shatl-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "Shatl-Info.plist"; sourceTree = "<group>"; };
+		4FBD3B742F5EA8CF000486BA /* iTor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = iTor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4FF6C5BC2F72FAAA0008033E /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4FF6C5BF2F72FAB30008033E /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		4FF6C5C02F72FAB40008033E /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4FF6C5C12F72FAB60008033E /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4FF6C5C22F72FAB70008033E /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4FF6C5C32F72FAB80008033E /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		4FF6C5C42F72FABA0008033E /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		50A0A001B4B3130000AAA002 /* ShatlTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShatlTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		50C000012FF1000000000001 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+		50C000022FF1000000000002 /* THIRD-PARTY-NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "THIRD-PARTY-NOTICES.md"; sourceTree = "<group>"; };
+		50C000032FF1000000000003 /* Licenses */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Licenses; path = Vendor/Licenses; sourceTree = "<group>"; };
+		539C5E7830C5482F00A21186 /* AppIconRelease.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIconRelease.icon; sourceTree = "<group>"; };
+		539C5E7D30C58A5600A21186 /* AppIconReleaseThin.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIconReleaseThin.icon; sourceTree = "<group>"; };
+		539C5E8030C58B3900A21186 /* AppIconDebug.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIconDebug.icon; sourceTree = "<group>"; };
+		539C5E8330C58BC400A21186 /* DocumentIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = DocumentIcon.icon; sourceTree = "<group>"; };
+		B70D60011AAC1000000BB002 /* ShatlUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShatlUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		4FBD3B822F5EA94B000486BA /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		50A0A001B4B3130000AAA003 /* Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		B70D60011AAC1000000BB003 /* UITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4FBD3B712F5EA8CF000486BA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		50A0A001B4B3130000AAA004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B70D60011AAC1000000BB004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4FBD3B6B2F5EA8CF000486BA = {
+			isa = PBXGroup;
+			children = (
+				539C5E7830C5482F00A21186 /* AppIconRelease.icon */,
+				539C5E8030C58B3900A21186 /* AppIconDebug.icon */,
+				539C5E7D30C58A5600A21186 /* AppIconReleaseThin.icon */,
+				539C5E8330C58BC400A21186 /* DocumentIcon.icon */,
+				4F1F71AB2F79837E00EB7B05 /* Shatl-Info.plist */,
+				4FF6C5BD2F72FAAA0008033E /* Localizable.strings */,
+				50C000012FF1000000000001 /* LICENSE */,
+				50C000022FF1000000000002 /* THIRD-PARTY-NOTICES.md */,
+				50C000032FF1000000000003 /* Licenses */,
+				4FBD3B822F5EA94B000486BA /* App */,
+				50A0A001B4B3130000AAA003 /* Tests */,
+				B70D60011AAC1000000BB003 /* UITests */,
+				4FBD3B752F5EA8CF000486BA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4FBD3B752F5EA8CF000486BA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4FBD3B742F5EA8CF000486BA /* iTor.app */,
+				50A0A001B4B3130000AAA002 /* ShatlTests.xctest */,
+				B70D60011AAC1000000BB002 /* ShatlUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4FBD3B732F5EA8CF000486BA /* iTor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4FBD3B7F2F5EA8D0000486BA /* Build configuration list for PBXNativeTarget "iTor" */;
+			buildPhases = (
+				4FBD3B702F5EA8CF000486BA /* Sources */,
+				4FBD3B712F5EA8CF000486BA /* Frameworks */,
+				4FBD3B722F5EA8CF000486BA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				4FBD3B822F5EA94B000486BA /* App */,
+			);
+			name = iTor;
+			packageProductDependencies = (
+			);
+			productName = Shatl;
+			productReference = 4FBD3B742F5EA8CF000486BA /* iTor.app */;
+			productType = "com.apple.product-type.application";
+		};
+		50A0A001B4B3130000AAA005 /* ShatlTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 50A0A001B4B3130000AAA00B /* Build configuration list for PBXNativeTarget "ShatlTests" */;
+			buildPhases = (
+				50A0A001B4B3130000AAA006 /* Sources */,
+				50A0A001B4B3130000AAA004 /* Frameworks */,
+				50A0A001B4B3130000AAA007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				50A0A001B4B3130000AAA008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				50A0A001B4B3130000AAA003 /* Tests */,
+			);
+			name = ShatlTests;
+			packageProductDependencies = (
+			);
+			productName = ShatlTests;
+			productReference = 50A0A001B4B3130000AAA002 /* ShatlTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B70D60011AAC1000000BB005 /* ShatlUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B70D60011AAC1000000BB00B /* Build configuration list for PBXNativeTarget "ShatlUITests" */;
+			buildPhases = (
+				B70D60011AAC1000000BB006 /* Sources */,
+				B70D60011AAC1000000BB004 /* Frameworks */,
+				B70D60011AAC1000000BB007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B70D60011AAC1000000BB008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B70D60011AAC1000000BB003 /* UITests */,
+			);
+			name = ShatlUITests;
+			packageProductDependencies = (
+			);
+			productName = ShatlUITests;
+			productReference = B70D60011AAC1000000BB002 /* ShatlUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4FBD3B6C2F5EA8CF000486BA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2730;
+				TargetAttributes = {
+					4FBD3B732F5EA8CF000486BA = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					50A0A001B4B3130000AAA005 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 4FBD3B732F5EA8CF000486BA;
+					};
+				};
+			};
+			buildConfigurationList = 4FBD3B6F2F5EA8CF000486BA /* Build configuration list for PBXProject "iTor" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				ru,
+				"zh-Hans",
+				es,
+				de,
+				fr,
+				ja,
+			);
+			mainGroup = 4FBD3B6B2F5EA8CF000486BA;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+			);
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4FBD3B732F5EA8CF000486BA /* iTor */,
+				50A0A001B4B3130000AAA005 /* ShatlTests */,
+				B70D60011AAC1000000BB005 /* ShatlUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4FBD3B722F5EA8CF000486BA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				50C000112FF1000000000011 /* LICENSE in Resources */,
+				539C5E7930C5482F00A21186 /* AppIconRelease.icon in Resources */,
+				539C5E7E30C58A5600A21186 /* AppIconReleaseThin.icon in Resources */,
+				50C000122FF1000000000012 /* THIRD-PARTY-NOTICES.md in Resources */,
+				50C000132FF1000000000013 /* Licenses in Resources */,
+				539C5E8130C58B3900A21186 /* AppIconDebug.icon in Resources */,
+				539C5E8430C58BC400A21186 /* DocumentIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		50A0A001B4B3130000AAA007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				539C5E8230C58B3900A21186 /* AppIconDebug.icon in Resources */,
+				539C5E8530C58BC400A21186 /* DocumentIcon.icon in Resources */,
+				539C5E7A30C5482F00A21186 /* AppIconRelease.icon in Resources */,
+				539C5E7F30C58A5600A21186 /* AppIconReleaseThin.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B70D60011AAC1000000BB007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				53D0368430CB1E5800FEFEF1 /* AppIconDebug.icon in Resources */,
+				53D0368530CB1E5800FEFEF1 /* DocumentIcon.icon in Resources */,
+				53D0368630CB1E5800FEFEF1 /* AppIconRelease.icon in Resources */,
+				53D0368730CB1E5800FEFEF1 /* AppIconReleaseThin.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4FBD3B702F5EA8CF000486BA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4FF6C5BE2F72FAAA0008033E /* Localizable.strings in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		50A0A001B4B3130000AAA006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B70D60011AAC1000000BB006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		50A0A001B4B3130000AAA008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4FBD3B732F5EA8CF000486BA /* iTor */;
+			targetProxy = 50A0A001B4B3130000AAA001 /* PBXContainerItemProxy */;
+		};
+		B70D60011AAC1000000BB008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4FBD3B732F5EA8CF000486BA /* iTor */;
+			targetProxy = B70D60011AAC1000000BB001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		4FF6C5BD2F72FAAA0008033E /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4FF6C5BC2F72FAAA0008033E /* en */,
+				4FF6C5BF2F72FAB30008033E /* zh-Hans */,
+				4FF6C5C02F72FAB40008033E /* fr */,
+				4FF6C5C12F72FAB60008033E /* de */,
+				4FF6C5C22F72FAB70008033E /* ja */,
+				4FF6C5C32F72FAB80008033E /* ru */,
+				4FF6C5C42F72FABA0008033E /* es */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		4FBD3B7E2F5EA8D0000486BA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		4FBD3B812F5EA8D0000486BA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconRelease;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 002;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_FILE_ACCESS_DOWNLOADS_FOLDER = readwrite;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Vendor/Artifacts/boost/include",
+					"$(PROJECT_DIR)/Vendor/Artifacts/libtorrent/macos-arm64/include",
+				);
+				INFOPLIST_FILE = "Shatl-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = iTor;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Mamontov & iTG";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Vendor/Artifacts/libtorrent/macos-arm64/lib",
+					"$(PROJECT_DIR)/Vendor/Artifacts/openssl/macos-arm64/lib",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				MARKETING_VERSION = 1.1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ltorrent-rasterbar",
+					"-lssl",
+					"-lcrypto",
+					"-framework",
+					CoreFoundation,
+					"-framework",
+					SystemConfiguration,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.opusit.shatlit;
+				PRODUCT_MODULE_NAME = Shatl;
+				PRODUCT_NAME = iTor;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Bridge/Shatl-Bridging-Header.h";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				SYSTEM_HEADER_SEARCH_PATHS = (
+					"$(PROJECT_DIR)/Vendor/Artifacts/boost/include",
+					"$(PROJECT_DIR)/Vendor/Artifacts/libtorrent/macos-arm64/include",
+				);
+			};
+			name = Release;
+		};
+		50A0A001B4B3130000AAA00A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 002;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@loader_path/../Frameworks",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.opusit.shatlit.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Shatl.app/Contents/MacOS/Shatl";
+				TEST_TARGET_NAME = Shatl;
+			};
+			name = Release;
+		};
+		B70D60011AAC1000000BB00A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 002;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@loader_path/../Frameworks",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.opusit.shatlit.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4FBD3B6F2F5EA8CF000486BA /* Build configuration list for PBXProject "iTor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4FBD3B7E2F5EA8D0000486BA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4FBD3B7F2F5EA8D0000486BA /* Build configuration list for PBXNativeTarget "iTor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4FBD3B812F5EA8D0000486BA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		50A0A001B4B3130000AAA00B /* Build configuration list for PBXNativeTarget "ShatlTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				50A0A001B4B3130000AAA00A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B70D60011AAC1000000BB00B /* Build configuration list for PBXNativeTarget "ShatlUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B70D60011AAC1000000BB00A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4FBD3B6C2F5EA8CF000486BA /* Project object */;
+}

@@ -1,0 +1,171 @@
+// SPDX-FileCopyrightText: 2026 Mamontov & iTG
+// SPDX-License-Identifier: GPL-3.0-only
+
+import AppKit
+import Combine
+import SwiftUI
+
+struct AboutSettingsTab: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.shatlTabIsShown) private var tabIsShown
+    @State private var showsAboutAppName: Bool?
+    @EnvironmentObject private var store: AppStore
+    @State private var isLicensesPopoverPresented = false
+
+    var body: some View {
+        ScrollView {
+            contents
+                .settingsPageWidth()
+        }
+        .frame(height: SettingsPageLayout.viewportHeight)
+    }
+
+    private var contents: some View {
+        VStack(spacing: 8) {
+            aboutWordmarkContainer
+
+            SettingsParameter {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("settings.about.application_version")
+                        .shatlTypography(Typography.bodyRegular)
+                        .foregroundStyle(Colors.typographyPrimary)
+                        .lineLimit(1)
+
+                    Text(verbatim: appVersionLabel)
+                        .shatlTypography(Typography.bodyRegular)
+                        .foregroundStyle(Colors.typographySecondary)
+                        .lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .shatlSettingsRow()
+            }
+
+            SettingsParameterHeader(localizedTitle: "settings.about.contact_section")
+            authorAction("settings.about.contact_row", button: "settings.about.write") {
+                composeFeedbackEmail()
+            }
+
+            AboutSettingsFooter(localeOverride: store.preferences.localeOverride)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 0)
+        .padding(.bottom, 18)
+    }
+
+    private func authorAction(_ label: LocalizedStringKey, button: String, action: @escaping () -> Void) -> some View {
+        SettingsParameter {
+            HStack(spacing: 16) {
+                Text(label)
+                    .shatlTypography(Typography.bodyRegular)
+                    .foregroundStyle(Colors.typographyPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Spacer(minLength: 0)
+
+                ShatlButton(localizedTitle: button, role: .borderedNeutral, action: action)
+            }
+            .shatlSettingsRow()
+        }
+    }
+
+    /// The logomark needs a name beside the licences; the wordmark carries its own.
+    private var aboutWordmarkContainer: some View {
+        let wantsAppName = store.preferences.preferredBrandMark == .logomark
+        let showsAppName = showsAboutAppName ?? wantsAppName
+
+        return VStack(spacing: 8) {
+            Wordmark(
+                selection: Binding(
+                    get: { store.preferences.preferredBrandMark },
+                    set: { store.setPreferredBrandMark($0) }
+                )
+            )
+
+            HStack(spacing: 8) {
+                if showsAppName {
+                    Text(verbatim: "iTor")
+                        .font(TypeWordmark.aboutNameFont)
+                        .foregroundStyle(Colors.typographyPrimary)
+                        .frame(height: 20)
+                        .transition(
+                            reduceMotion
+                                ? .opacity.animation(Motion.metricResize)
+                                : Motion.appearFromTop
+                        )
+                }
+
+                LinkButton(
+                    title: L10n.string("settings.about.licenses.button", localeOverride: store.preferences.localeOverride)
+                ) {
+                    isLicensesPopoverPresented = true
+                }
+                .shatlPopover(isPresented: $isLicensesPopoverPresented) {
+                    LicensesInfoPopover(localeOverride: store.preferences.localeOverride)
+                }
+            }
+            .padding(.top, 8)
+            .geometryGroup()
+            .animation(reduceMotion ? nil : Motion.metricResize, value: showsAppName)
+            .task(id: tabIsShown ? wantsAppName : nil) {
+                guard tabIsShown else {
+                    showsAboutAppName = nil
+                    return
+                }
+                guard let shown = showsAboutAppName else {
+                    showsAboutAppName = wantsAppName
+                    return
+                }
+                guard shown != wantsAppName else { return }
+
+                // SwiftUI cancels the pending change when the mark changes again.
+                do {
+                    try await Task.sleep(for: .seconds(1))
+                } catch {
+                    return
+                }
+                guard !Task.isCancelled else { return }
+                showsAboutAppName = wantsAppName
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.top, 24)
+        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity, alignment: .center)
+    }
+
+    private var appVersionLabel: String {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+        guard version == "1.0.7" else { return version }
+        return L10n.format("settings.about.version.pulsar", localeOverride: store.preferences.localeOverride,
+                           defaultValue: "%@", version)
+    }
+
+    private func composeFeedbackEmail() {
+        NSWorkspace.shared.open(URL(string: "https://github.com/iTGower")!)
+    }
+}
+
+/// The licences, as the mockup's license-popover has them: Shatl's GPL and
+/// its source, then each component with its licence, linked to that licence
+/// on the component's own site. The full texts are inside the app.
+private struct LicensesInfoPopover: View {
+    let localeOverride: LocaleOverride
+
+    var body: some View {
+        InfoPopover(title: Text("settings.about.licenses.popover.title")) {
+            InfoPopoverCaption(text: Text("settings.about.licenses.popover.gpl"))
+            InfoPopoverLink(
+                title: L10n.string("settings.about.licenses.popover.source", localeOverride: localeOverride),
+                url: ExternalLinks.sourceCode
+            )
+            VStack(alignment: .leading, spacing: 8) {
+                Text("settings.about.licenses.popover.components")
+                    .shatlTypography(Typography.bodyMedium)
+                ForEach(ThirdPartyComponent.allCases) { component in
+                    InfoPopoverLink(title: component.title, url: component.licenseURL)
+                }
+            }
+            InfoPopoverCaption(text: Text("settings.about.licenses.popover.footnote"))
+        }
+    }
+}
