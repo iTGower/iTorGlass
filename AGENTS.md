@@ -1,4 +1,4 @@
-# Shatl agent guide
+# iTor agent guide
 
 ## Scope and workflow
 
@@ -52,16 +52,16 @@ For local pre-release verification, run `./Scripts/release-check.sh`. The
 extend the checks. Agree changes to the product capability map with the
 owner separately from implementing the tests that cover it.
 
-The project targets Apple Silicon and macOS 26+ and is built with Xcode 27. If
+The project targets Universal macOS (Apple Silicon and Intel) on macOS 15.6+ and is built with Xcode 16.4+ / Xcode 26+. If
 `xcode-select` points at CommandLineTools, use Xcode explicitly:
 
 ```sh
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
-  xcodebuild test -project Shatl.xcodeproj -scheme Shatl \
+  xcodebuild test -project iTor.xcodeproj -scheme iTor \
   -destination 'platform=macOS'
 
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
-  xcodebuild build -project Shatl.xcodeproj -scheme Shatl \
+  xcodebuild build -project iTor.xcodeproj -scheme iTor \
   -configuration Release -destination 'platform=macOS'
 ```
 
@@ -77,7 +77,7 @@ focused test first, then the full suite.
   dictionary and approved wordings, lives outside the repository in
   `Shatl-Internal/Docs/Shatl Copy Guide.ru.md`; read it before changing any
   visible string when it is available.
-- Write about the object and the result, not about the app: "Shatl" appears
+- Write about the object and the result, not about the app: "iTor" appears
   only where the reader could not tell which app is meant
   (`CopyTypographyTests` keeps the list).
 - An error says what happened, the likely cause, and an action that really
@@ -98,11 +98,11 @@ focused test first, then the full suite.
 - `session.json`, archived torrents, bookmarks, and fastresume data are durable
   state, not cache. A failed initial load must stay fail-closed and must not be
   overwritten until the user explicitly starts with an empty list.
-- Unit tests are hosted in `Shatl.app`, so a test run also runs `DesktopApplication`.
+- Unit tests are hosted in `iTor.app`, so a test run also runs `DesktopApplication`.
   Under XCTest (`LaunchMode.unitTestHost`) the host must stay inert: no
   `RuntimeEnvironment.live()`, no bootstrap, no Sparkle, no telemetry. Otherwise
   every test run touches the user's real session and preferences.
-- One live Shatl per data folder. `ApplicationEntryPoint` takes `Shatl.lock` (`flock`,
+- One live iTor per data folder. `ApplicationEntryPoint` takes `iTor.lock` (`flock`,
   close-on-exec) in the data folder root before SwiftUI starts; a second copy
   builds no store, hands its torrents to the first copy and quits. Cleanup must
   never delete the lock file or the folder root.
