@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://github.com" width="128" height="128" alt="iTor app icon" />
+  <img src=".github/assets/itor-icon.png" width="128" height="128" alt="iTor app icon" />
 </p>
 
 <h1 align="center">iTor</h1>
 
 <p align="center">
-  <strong>A native, frosted-glass BitTorrent client built with SwiftUI & libtorrent for Apple Silicon Macs.</strong>
+  <strong>A native, frosted-glass BitTorrent client built with SwiftUI &amp; libtorrent for Apple Silicon Macs.</strong>
 </p>
 
 <p align="center">
@@ -13,26 +13,26 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com">Download the latest release (v1.1.0)</a>
+  <a href="https://https://github.comiTGower/iTorGlass/releases/latest">Download the latest release (v1.1.0)</a>
 </p>
 
 <p align="center">
-  <img src="https://shields.io" alt="macOS 26 or later" />
-  <img src="https://shields.io" alt="Apple Silicon" />
-  <img src="https://shields.io" alt="Swift" />
-  <img src="https://shields.io" alt="GPL-3.0-only" />
+  <img src="https://img.shields.io/badge/macOS-26%2B-111111?logo=apple" alt="macOS 26 or later" />
+  <img src="https://img.shields.io/badge/Apple%20Silicon-required-111111" alt="Apple Silicon" />
+  <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&amp;logoColor=white" alt="Swift" />
+  <img src="https://img.shields.io/badge/license-GPL--3.0--only-6E56CF" alt="GPL-3.0-only" />
 </p>
 
 <p align="center">
-  <img src="https://github.com" alt="iTor showing active downloads and frosted glass sidebar on macOS" />
+  <img src=".github/assets/itor-hero.png" alt="iTor showing active downloads and frosted glass sidebar on macOS" />
 </p>
 
 ## What's New in v1.1.0
 
-- **Unified Frosted Glass & Liquid Glass Design.** Every window—the main transfer list, Torrent Inspector, Settings, Create Torrent, Add Torrent review, and About panel—uses translucent macOS materials with crisp contrast and native system dialogs.
+- **Unified Frosted Glass &amp; Liquid Glass Design.** Every window—the main transfer list, Torrent Inspector, Settings, Create Torrent, Add Torrent review, and About panel—uses translucent macOS materials with crisp contrast and native system dialogs.
 - **Collapsible Left Sidebar.** Filter transfers instantly across **All**, **Downloading**, **Seeding**, **Completed**, and **Paused** with live item counters, plus quick-access actions for **Create Torrent…** and **Settings…**.
 - **Refreshed iTor Visual Identity.** Custom application icon, `.torrent` document icon, animated wordmark in Settings, and isometric data-flow onboarding artwork in both Light and Dark appearances.
-- **Built-in Torrent Creator & Instant Seeding.** Create `.torrent` files directly from any folder or file with automatic piece sizing, tracker configuration, and one-click immediate seeding.
+- **Built-in Torrent Creator &amp; Instant Seeding.** Create `.torrent` files directly from any folder or file with automatic piece sizing, tracker configuration, and one-click immediate seeding.
 
 ## Core Capabilities
 
@@ -45,15 +45,15 @@
 
 ## Installation
 
-1. Download **`iTor-1.1.0.dmg`** from the [Releases](https://github.com) page.
+1. Download **`iTor-1.1.0.dmg`** from the [Releases](https://https://github.comiTGower/iTorGlass/releases) page.
 2. Open the disk image and drag **iTor** into your **Applications** folder.
-3. Because **iTor** is distributed without Apple Developer notarization, on first launch click **Done** in the Gatekeeper dialog, open **System Settings → Privacy & Security**, and click **Open Anyway**.
+3. Because **iTor** is distributed without Apple Developer notarization, on first launch click **Done** in the Gatekeeper dialog, open **System Settings → Privacy &amp; Security**, and click **Open Anyway**.
 
-## Requirements & Building from Source
+## Requirements &amp; Building from Source
 
 - **Runtime:** Apple Silicon Mac running **macOS 26 or later**.
 - **Building from source:** Xcode 26/27 or later.
-  1. Clone `https://github.com`.
+  1. Clone `https://https://github.comiTGower/iTorGlass.git`.
   2. Open `iTor.xcodeproj` in Xcode.
   3. Select the **iTor** scheme and build for **My Mac**.
 
@@ -63,7 +63,7 @@ Prebuilt `arm64` dependencies (`OpenSSL` and `libtorrent`) are located in `Vendo
 
 **iTor** collects zero analytics, telemetry, or usage statistics. All session data, preferences, and transfer states stay strictly local on your Mac.
 
-## License & Attribution
+## License &amp; Attribution
 
 **iTor** is licensed under the **GNU General Public License v3.0 (GPL-3.0-only)** — see [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).  
 Based on the open-source [Shatl](https://github.com) BitTorrent client, redesigned and extended with the **iTor** frosted-glass interface, collapsible sidebar navigation, and custom visual assets.
