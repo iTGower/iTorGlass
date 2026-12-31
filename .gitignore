@@ -1,18 +1,26 @@
-.DS_Store
-
-# Xcode / local build output
+# Swift / Build
 .build/
+.swiftpm/
+dist/
 build/
+build_output/
 DerivedData/
+
+# macOS & Xcode user-specific files / local build output
+.DS_Store
+xcuserdata/
 *.xcresult
 *.dSYM/
-xcuserdata/
 *.xcuserstate
+*.xcscmblueprint
+*.xccheckout
 
-# SwiftPM / tooling scratch data
-.swiftpm/
-
-# Downloaded third-party source archives
-Vendor/Sources/
-Release-1.1.0/
-build_output/
+# Secrets & Signing
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.cer
+*.key
+*.mobileprovision
