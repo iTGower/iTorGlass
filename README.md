@@ -21,6 +21,7 @@
   <img src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%26%20Intel-111111" alt="Universal (Apple Silicon & Intel)" />
   <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&amp;logoColor=white" alt="Swift" />
   <img src="https://img.shields.io/badge/license-GPL--3.0--only-6E56CF" alt="GPL-3.0-only" />
+  <img src="https://img.shields.io/github/downloads/ITGower/iTorGlass/total?style=flat&label=Downloads" />
 </p>
 
 <p align="center">
@@ -50,7 +51,6 @@
 ## Installation
 
 1. Download **`iTor-1.1.0.dmg`** from the [Releases](https://https://github.comiTGower/iTorGlass/releases) page.
-![Downloads](https://img.shields.io/github/downloads/ITGower/iTorGlass/total?style=flat&label=Downloads)
 2. Open the disk image and drag **iTor** into your **Applications** folder.
 3. Because **iTor** is distributed without Apple Developer notarization, on first launch click **Done** in the Gatekeeper dialog, open **System Settings → Privacy &amp; Security**, and click **Open Anyway**.
 ## Requirements &amp; Building from Source
