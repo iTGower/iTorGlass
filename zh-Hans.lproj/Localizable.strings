@@ -897,3 +897,5 @@
 "sidebar.filter.seeding" = "做种中";
 "sidebar.filter.completed" = "已完成";
 "sidebar.filter.stopped" = "已暂停";
+"menu.create_torrent" = "创建种子…";
+"menu.settings" = "设置…";

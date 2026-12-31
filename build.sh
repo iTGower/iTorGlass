@@ -21,7 +21,7 @@ for TARGET_ARCH in "${TARGETS[@]}"; do
     mkdir -p "$EXPORT_DIR"
 
     echo "🚀 [1/3] Сборка архива $APP_NAME ($TARGET_ARCH -> [$ARCHS_VAL])..."
-    xcodebuild archive -project "$PROJECT_DIR/iTor.xcodeproj" -scheme iTor -configuration Release -archivePath "$ARCHIVE_PATH" ARCHS="$ARCHS_VAL" ONLY_ACTIVE_ARCH=NO SKIP_INSTALL=NO -quiet
+    xcodebuild archive -project "$PROJECT_DIR/iTor.xcodeproj" -destination "generic/platform=macOS" -scheme iTor -configuration Release -archivePath "$ARCHIVE_PATH" ARCHS="$ARCHS_VAL" ONLY_ACTIVE_ARCH=NO SKIP_INSTALL=NO -quiet
 
     echo "📦 [2/3] Извлечение и ad-hoc подпись..."
     cp -R "$ARCHIVE_PATH/Products/Applications/${APP_NAME}.app" "$APP_BUNDLE"

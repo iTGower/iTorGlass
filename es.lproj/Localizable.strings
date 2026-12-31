@@ -908,3 +908,5 @@
 "sidebar.filter.seeding" = "Compartiendo";
 "sidebar.filter.completed" = "Completados";
 "sidebar.filter.stopped" = "En pausa";
+"menu.create_torrent" = "Crear torrent…";
+"menu.settings" = "Ajustes…";

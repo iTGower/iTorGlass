@@ -897,3 +897,5 @@
 "sidebar.filter.seeding" = "シード中";
 "sidebar.filter.completed" = "完了";
 "sidebar.filter.stopped" = "一時停止";
+"menu.create_torrent" = "トレントを作成…";
+"menu.settings" = "設定…";

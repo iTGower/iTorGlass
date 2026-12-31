@@ -930,3 +930,5 @@
 "sidebar.filter.seeding" = "Раздачи";
 "sidebar.filter.completed" = "Завершённые";
 "sidebar.filter.stopped" = "На паузе";
+"menu.create_torrent" = "Создать торрент…";
+"menu.settings" = "Настройки…";

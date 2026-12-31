@@ -908,3 +908,5 @@
 "sidebar.filter.seeding" = "Seeden";
 "sidebar.filter.completed" = "Abgeschlossen";
 "sidebar.filter.stopped" = "Pausiert";
+"menu.create_torrent" = "Torrent erstellen…";
+"menu.settings" = "Einstellungen…";
