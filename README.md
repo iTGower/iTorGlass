@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src=".github/assets/shatl-logomark-new.png" alt="Shatl app icon" width="128">
+<img src=".github/assets/itor-icon.png" alt="iTor app icon" width="128">
 
-# Shatl
+# iTor
 
 **A lightweight, open-source BitTorrent client built for Apple Silicon Macs.**
 
@@ -19,7 +19,7 @@ settings, and follow progress without unnecessary visual noise.
 ![GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-6E56CF)
 [![Listed on OpenMacApps](https://openmacapps.com/badge.svg)](https://openmacapps.com/apps/shatl/)
 
-<img src=".github/assets/shatl-hero.png" alt="Shatl showing active downloads on macOS" width="760">
+<img src=".github/assets/itor-hero.png" alt="iTor showing active downloads on macOS" width="760">
 
 <br><br>
 
@@ -74,13 +74,13 @@ open it, and drag Shatl to the Applications folder.
 Install from the [Shatl tap](https://github.com/mamontov-design/homebrew-shatl):
 
 ```sh
-brew install --cask mamontov-design/shatl/shatl
+brew install --cask iTGower/iTorGlass/shatl
 ```
 
 To update through Homebrew:
 
 ```sh
-brew upgrade --cask --greedy mamontov-design/shatl/shatl
+brew upgrade --cask --greedy iTGower/iTorGlass/shatl
 ```
 
 ### First launch
@@ -102,7 +102,7 @@ Building from source additionally requires Xcode 27 or later.
 ## Building from source
 
 1. Clone the repository.
-2. Open `Shatl.xcodeproj` in Xcode 27 or later.
+2. Open `iTor.xcodeproj` in Xcode 27 or later.
 3. Select the `Shatl` scheme and build for **My Mac**.
 
 Prebuilt arm64 dependencies are stored in `Vendor/Artifacts`. To rebuild them,
