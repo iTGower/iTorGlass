@@ -35,7 +35,8 @@
 - **Unified Frosted Glass &amp; Liquid Glass Design.** Every window—the main transfer list, Torrent Inspector, Settings, Create Torrent, Add Torrent review, and About panel—uses translucent macOS materials with crisp contrast and native system dialogs.
 - **Collapsible Left Sidebar.** Filter transfers instantly across **All**, **Downloading**, **Seeding**, **Completed**, and **Paused** with live item counters, plus quick-access actions for **Create Torrent…** and **Settings…**.
 - **Refreshed iTor Visual Identity.** Custom application icon, `.torrent` document icon, animated wordmark in Settings, and isometric data-flow onboarding artwork in both Light and Dark appearances.
-- **Built-in Torrent Creator &amp; Instant Seeding.** Create `.torrent` files directly from any folder or file with automatic piece sizing, tracker configuration, and one-click immediate seeding.
+- **Built-in Torrent Creator &amp; Instant Seeding (`⇧⌘N`).** Create `.torrent` files directly from **File → Create Torrent… (`⇧⌘N`)** or the sidebar with automatic piece sizing, tracker configuration, and one-click immediate seeding.
+- **Native Menu Bar Controls (`Downloads → Sort By` &amp; `Language`).** Sort transfers instantly by **Date Added**, **Name**, **Size**, or **Status** (**Ascending** / **Descending**), and switch between **System Language** or any of the **7 supported languages** directly from the macOS menu bar.
 
 ## Core Capabilities
 
