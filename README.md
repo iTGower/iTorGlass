@@ -1,155 +1,69 @@
-<div align="center">
+<p align="center">
+  <img src="https://github.com" width="128" height="128" alt="iTor app icon" />
+</p>
 
-<img src=".github/assets/itor-icon.png" alt="iTor app icon" width="128">
+<h1 align="center">iTor</h1>
 
-# iTor
+<p align="center">
+  <strong>A native, frosted-glass BitTorrent client built with SwiftUI & libtorrent for Apple Silicon Macs.</strong>
+</p>
 
-**A lightweight, open-source BitTorrent client built for Apple Silicon Macs.**
+<p align="center">
+  Inspect files before downloading, organize transfers with a collapsible frosted-glass sidebar, create and seed torrents in one click, and enjoy a native macOS experience without visual clutter.
+</p>
 
-Choose files before a download begins, tune performance without touching engine
-settings, and follow progress without unnecessary visual noise.
+<p align="center">
+  <a href="https://github.com">Download the latest release (v1.1.0)</a>
+</p>
 
-[Download the latest release](https://github.com/mamontov-design/Shatl/releases/latest)
-·
-[View update history](https://github.com/mamontov-design/Shatl/releases)
+<p align="center">
+  <img src="https://shields.io" alt="macOS 26 or later" />
+  <img src="https://shields.io" alt="Apple Silicon" />
+  <img src="https://shields.io" alt="Swift" />
+  <img src="https://shields.io" alt="GPL-3.0-only" />
+</p>
 
-![macOS 26 or later](https://img.shields.io/badge/macOS-26%2B-111111?logo=apple)
-![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-required-111111)
-![Swift](https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&logoColor=white)
-![GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-6E56CF)
-[![Listed on OpenMacApps](https://openmacapps.com/badge.svg)](https://openmacapps.com/apps/shatl/)
+<p align="center">
+  <img src="https://github.com" alt="iTor showing active downloads and frosted glass sidebar on macOS" />
+</p>
 
-<img src=".github/assets/itor-hero.png" alt="iTor showing active downloads on macOS" width="760">
+## What's New in v1.1.0
 
-<br><br>
+- **Unified Frosted Glass & Liquid Glass Design.** Every window—the main transfer list, Torrent Inspector, Settings, Create Torrent, Add Torrent review, and About panel—uses translucent macOS materials with crisp contrast and native system dialogs.
+- **Collapsible Left Sidebar.** Filter transfers instantly across **All**, **Downloading**, **Seeding**, **Completed**, and **Paused** with live item counters, plus quick-access actions for **Create Torrent…** and **Settings…**.
+- **Refreshed iTor Visual Identity.** Custom application icon, `.torrent` document icon, animated wordmark in Settings, and isometric data-flow onboarding artwork in both Light and Dark appearances.
+- **Built-in Torrent Creator & Instant Seeding.** Create `.torrent` files directly from any folder or file with automatic piece sizing, tracker configuration, and one-click immediate seeding.
 
-<img src=".github/assets/shatl-capabilities.png" alt="Shatl capabilities: Liquid Glass, macOS 26 and 27 support, performance modes, metrics, and accent colors" width="760">
+## Core Capabilities
 
-</div>
+- **Choose before downloading.** Open a `.torrent` file or magnet link, inspect its contents, pick only the files you need, and choose any destination folder.
+- **Batch Quick Add.** Open multiple `.torrent` files at once with a unified summary or review each transfer individually.
+- **Smart queue prioritization.** Enable automatic queue management (1, 5, 10, or 15 active downloads) so shorter downloads finish sooner while paused transfers preserve progress.
+- **Sequential downloading.** Prioritize earlier pieces of media files so playback can begin while the download is still in progress.
+- **One-step performance presets.** Switch between **Halo**, **Orbit**, and **Nova** profiles instead of manually tuning low-level `libtorrent` parameters.
+- **Seven languages built in.** Full interface localization in English, Russian, German, Spanish, French, Japanese, and Simplified Chinese.
 
-## Made for clear, intentional downloads
+## Installation
 
-- **Choose before downloading.** Open a `.torrent` file or magnet link, inspect
-  its contents, select only the files you need, and choose where to save them.
-- **Add several torrents together.** In Pulsar (1.0.7), Quick Add shows the
-  destination, torrent names and enabled actions for compatible files opened
-  together. Choose Configure to review each download separately.
-- **Let shorter downloads finish sooner.** In Settings → Behavior, enable
-  automatic queue management and choose 1, 5, 10 or 15 simultaneous downloads.
-  Shatl checks waiting downloads and can pause a slower download to let a
-  faster one finish sooner. The paused download keeps its progress.
-- **Automate routine tasks.** In Settings → Behavior, choose whether Shatl
-  automatically removes original `.torrent` files, keeps seeding after a
-  download finishes, and removes completed downloads from the list. You can
-  override these defaults for individual downloads.
-- **Start watching while you download.** Sequential downloading gives priority
-  to earlier parts of a file. If the file format and your media player support
-  it, you can start watching before the download finishes.
-- **Leave downloads running unattended.** Shatl can keep your Mac awake while
-  downloading or checking files and quit automatically when all downloads finish.
-- **See the right amount of detail.** Use simplified metrics for an at-a-glance
-  view or switch to detailed values when precision matters. Settings → Display
-  also lets you show total speeds in the Dock or menu bar, always in simplified
-  form. By default, total speeds appear only in the main window.
-- **Tune performance in one step.** Pick Halo, Orbit, or Nova instead of editing
-  low-level libtorrent settings by hand.
-- **Make downloads recognizable.** Give a torrent a clear alias while keeping
-  its original name available when needed.
-- **Feel at home on macOS.** Shatl uses SwiftUI, Liquid Glass, the system
-  accent color, notifications, and Reduce Motion support.
-- **Use it in your language.** The interface is available in English, German,
-  Spanish, French, Russian, Japanese, and Simplified Chinese.
+1. Download **`iTor-1.1.0.dmg`** from the [Releases](https://github.com) page.
+2. Open the disk image and drag **iTor** into your **Applications** folder.
+3. Because **iTor** is distributed without Apple Developer notarization, on first launch click **Done** in the Gatekeeper dialog, open **System Settings → Privacy & Security**, and click **Open Anyway**.
 
-Shatl is built on [libtorrent](https://www.libtorrent.org/) and restores your
-session between launches, including downloads that need attention.
+## Requirements & Building from Source
 
-## Download
+- **Runtime:** Apple Silicon Mac running **macOS 26 or later**.
+- **Building from source:** Xcode 26/27 or later.
+  1. Clone `https://github.com`.
+  2. Open `iTor.xcodeproj` in Xcode.
+  3. Select the **iTor** scheme and build for **My Mac**.
 
-Download the disk image from the
-[latest release](https://github.com/mamontov-design/Shatl/releases/latest),
-open it, and drag Shatl to the Applications folder.
-
-### Homebrew
-
-Install from the [Shatl tap](https://github.com/mamontov-design/homebrew-shatl):
-
-```sh
-brew install --cask iTGower/iTorGlass/shatl
-```
-
-To update through Homebrew:
-
-```sh
-brew upgrade --cask --greedy iTGower/iTorGlass/shatl
-```
-
-### First launch
-
-Shatl is not signed with an Apple Developer ID or notarized, so macOS blocks
-the first launch. Click **Done** in the warning, open
-**System Settings → Privacy & Security**, choose **Open Anyway** for Shatl, and
-confirm. The disk image includes a step-by-step guide, and Homebrew prints
-the instructions in the terminal. In-app updates are available through
-[Sparkle](https://sparkle-project.org/).
-
-## Requirements
-
-- Apple Silicon Mac
-- macOS 26 or later
-
-Building from source additionally requires Xcode 27 or later.
-
-## Building from source
-
-1. Clone the repository.
-2. Open `iTor.xcodeproj` in Xcode 27 or later.
-3. Select the `Shatl` scheme and build for **My Mac**.
-
-Prebuilt arm64 dependencies are stored in `Vendor/Artifacts`. To rebuild them,
-run:
-
-```sh
-Scripts/build-openssl.sh
-Scripts/build-libtorrent.sh
-```
-
-Before adding or reorganizing code, read the
-[source placement and naming guide](Docs/Development/NamingGuide.md).
-The [behavior guide](Docs/Development/BehaviorGuide.md) describes how the
-app saves sessions, checks download locations and removes files.
-Review the [test isolation notes](Docs/Development/TestingGuide.md) before
-running tests. The shared scheme uses Release for Run with your regular
-profile and Debug for Test.
-Building the app does not require launching it or running the test host.
-The standalone sequential-download diagnostic has its own
-[recorded results and instructions](Scripts/Diagnostics/SequentialDownload/SequentialDownloadResults.md).
+Prebuilt `arm64` dependencies (`OpenSSL` and `libtorrent`) are located in `Vendor/Artifacts` and can be rebuilt via `Scripts/build-openssl.sh` and `Scripts/build-libtorrent.sh`.
 
 ## Privacy
 
-Starting with version 1.0.7, Shatl no longer collects or sends launch statistics.
-On upgrade, it removes the old statistics settings and checks its own support
-folder for the installation ID and the last report. It retries cleanup on later
-launches if a file is unavailable. Files it cannot identify are left in place.
+**iTor** collects zero analytics, telemetry, or usage statistics. All session data, preferences, and transfer states stay strictly local on your Mac.
 
-Earlier versions offered optional weekly reports with a random installation ID,
-the reporting week, the launch count at the time of the report, the app version
-and the interface language. Reports excluded torrent contents, names, paths and
-magnet links. Updating the app does not erase reports already sent to the server.
+## License & Attribution
 
-Diagnostic file logging is disabled in release builds.
-
-## License and responsible use
-
-Shatl's first-party source code is licensed under
-[GNU GPL version 3 only](LICENSE). Third-party components remain under their
-respective licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-The Shatl name, wordmark, logomark, and application icon are covered by a
-separate [brand and trademark policy](TRADEMARKS.md). The GPL license does not
-grant permission to present modified software as an official Shatl release.
-
-BitTorrent is a data-transfer protocol, not permission to infringe copyright.
-Please download and share only lawfully available content.
-
-Shatl was created with AI assistance under the author's direction. Product and
-design decisions remain human-led.
+**iTor** is licensed under the **GNU General Public License v3.0 (GPL-3.0-only)** — see [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).  
+Based on the open-source [Shatl](https://github.com) BitTorrent client, redesigned and extended with the **iTor** frosted-glass interface, collapsible sidebar navigation, and custom visual assets.
