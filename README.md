@@ -1,3 +1,4 @@
+![Downloads](https://img.shields.io/github/downloads/ITGower/iTorGlass/total?style=flat&label=Downloads)
 <p align="center">
   <img src=".github/assets/itor-icon.png" width="128" height="128" alt="iTor app icon" />
 </p>
