@@ -5,7 +5,7 @@
 <h1 align="center">iTor</h1>
 
 <p align="center">
-  <strong>A native, frosted-glass BitTorrent client built with SwiftUI &amp; libtorrent for Apple Silicon Macs.</strong>
+  <strong>A native, frosted-glass BitTorrent client built with SwiftUI &amp; libtorrent for macOS (Apple Silicon & Intel).</strong>
 </p>
 
 <p align="center">
@@ -17,8 +17,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/macOS-26%2B-111111?logo=apple" alt="macOS 26 or later" />
-  <img src="https://img.shields.io/badge/Apple%20Silicon-required-111111" alt="Apple Silicon" />
+  <img src="https://img.shields.io/badge/macOS-15.6%2B-111111?logo=apple" alt="macOS 15.6 or later" />
+  <img src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%26%20Intel-111111" alt="Universal (Apple Silicon & Intel)" />
   <img src="https://img.shields.io/badge/Swift-SwiftUI-F05138?logo=swift&amp;logoColor=white" alt="Swift" />
   <img src="https://img.shields.io/badge/license-GPL--3.0--only-6E56CF" alt="GPL-3.0-only" />
 </p>
@@ -51,13 +51,13 @@
 
 ## Requirements &amp; Building from Source
 
-- **Runtime:** Apple Silicon Mac running **macOS 26 or later**.
-- **Building from source:** Xcode 26/27 or later.
+- **Runtime:** Mac with **Apple Silicon or Intel** processor running **macOS 15.6 (Sequoia) or later**.
+- **Building from source:** Xcode 16.4 or later.
   1. Clone `https://https://github.comiTGower/iTorGlass.git`.
   2. Open `iTor.xcodeproj` in Xcode.
   3. Select the **iTor** scheme and build for **My Mac**.
 
-Prebuilt `arm64` dependencies (`OpenSSL` and `libtorrent`) are located in `Vendor/Artifacts` and can be rebuilt via `Scripts/build-openssl.sh` and `Scripts/build-libtorrent.sh`.
+Prebuilt Universal (`arm64` + `x86_64`) dependencies (`OpenSSL` and `libtorrent`) are located in `Vendor/Artifacts` and can be rebuilt via `Scripts/build-openssl.sh` and `Scripts/build-libtorrent.sh`.
 
 ## Privacy
 
