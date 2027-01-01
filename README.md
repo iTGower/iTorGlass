@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/iTGower/iTorGlass/releases">Download the latest release (v1.2.0)</a>
+  <a href="https://github.com/iTGower/iTorGlass/releases">Download the latest release (v1.3.0)</a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
   <img src=".github/assets/itor-screen-settings.png" width="49%" alt="iTor frosted-glass settings window" />
 </p>
 
-## What's New in v1.2.0
+## What's New in v1.3.0
 
 - **Unified Frosted Glass &amp; Liquid Glass Design.** Every window—the main transfer list, Torrent Inspector, Settings, Create Torrent, Add Torrent review, and About panel—uses translucent macOS materials with crisp contrast and native system dialogs.
 - **Collapsible Left Sidebar.** Filter transfers instantly across **All**, **Downloading**, **Seeding**, **Completed**, and **Paused** with live item counters, plus quick-access actions for **Create Torrent…** and **Settings…**.
@@ -50,7 +50,7 @@
 
 ## Installation
 
-1. Download **`iTor-1.2.0.dmg`** from the [Releases](https://https://github.comiTGower/iTorGlass/releases) page.
+1. Download **`iTor-1.3.0.dmg`** from the [Releases](https://https://github.comiTGower/iTorGlass/releases) page.
 2. Open the disk image and drag **iTor** into your **Applications** folder.
 3. Because **iTor** is distributed without Apple Developer notarization, on first launch click **Done** in the Gatekeeper dialog, open **System Settings → Privacy &amp; Security**, and click **Open Anyway**.
 ## Requirements &amp; Building from Source
