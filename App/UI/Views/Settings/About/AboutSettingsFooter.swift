@@ -109,25 +109,70 @@ private final class GitHubAutoUpdater: NSObject, ObservableObject, URLSessionDow
         Task { @MainActor in self.downloadContinuation?.resume(throwing: error); self.downloadContinuation = nil }
     }
     private func installAndRelaunch(fromDMG dmgURL: URL) async throws {
-        let mountPoint = FileManager.default.temporaryDirectory.appendingPathComponent("iTorMount-\(UUID().uuidString)")
+        let mountPoint = FileManager.default.temporaryDirectory
+            .appendingPathComponent("iTorMount-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: mountPoint, withIntermediateDirectories: true)
-        let attach = Process(); attach.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
+
+        let attach = Process()
+        attach.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
         attach.arguments = ["attach", dmgURL.path, "-nobrowse", "-quiet", "-mountpoint", mountPoint.path]
-        try attach.run(); attach.waitUntilExit()
-        guard attach.terminationStatus == 0 else { throw NSError(domain: "iTorUpdater", code: 1) }
+        try attach.run()
+        attach.waitUntilExit()
+        guard attach.terminationStatus == 0 else {
+            throw NSError(domain: "iTorUpdater", code: 1)
+        }
+
         let contents = try FileManager.default.contentsOfDirectory(at: mountPoint, includingPropertiesForKeys: nil)
         guard let sourceApp = contents.first(where: { $0.pathExtension == "app" }) else {
-            let detach = Process(); detach.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil"); detach.arguments = ["detach", mountPoint.path, "-quiet"]; try? detach.run()
+            let detach = Process()
+            detach.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
+            detach.arguments = ["detach", mountPoint.path, "-quiet"]
+            try? detach.run()
             throw NSError(domain: "iTorUpdater", code: 2)
         }
+
         let targetApp = Bundle.main.bundleURL
-        let pid = ProcessInfo.processInfo.processIdentifier
-        let scriptPath = FileManager.default.temporaryDirectory.appendingPathComponent("itor_relaunch_\(UUID().uuidString).sh")
-        let script = "#!/bin/sh\nwhile kill -0 \(pid) 2>/dev/null; do sleep 0.2; done\nrm -rf \"\(targetApp.path)\"\nditto \"\(sourceApp.path)\" \"\(targetApp.path)\"\nxattr -dr com.apple.quarantine \"\(targetApp.path)\" 2>/dev/null || true\nhdiutil detach \"\(mountPoint.path)\" -quiet 2>/dev/null || true\nrm -f \"\(dmgURL.path)\"\nopen \"\(targetApp.path)\"\nrm -f \"$0\"\n"
-        try script.write(to: scriptPath, atomically: true, encoding: .utf8)
-        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: scriptPath.path)
-        let helper = Process(); helper.executableURL = URL(fileURLWithPath: "/bin/sh"); helper.arguments = [scriptPath.path]; try helper.run()
-        NSApp.terminate(nil)
+        let scriptURL = FileManager.default.temporaryDirectory
+            .appendingPathComponent("itor_install_\(UUID().uuidString).sh")
+        let scriptBody = "#!/bin/sh\nrm -rf \"\(targetApp.path)\"\nditto \"\(sourceApp.path)\" \"\(targetApp.path)\"\nxattr -dr com.apple.quarantine \"\(targetApp.path)\" 2>/dev/null || true\n"
+        try scriptBody.write(to: scriptURL, atomically: true, encoding: .utf8)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: scriptURL.path)
+        defer { try? FileManager.default.removeItem(at: scriptURL) }
+        let escapedCmd = "/bin/sh \(scriptURL.path)"
+
+        let authStatus: Int32 = await withCheckedContinuation { continuation in
+            DispatchQueue.global(qos: .userInitiated).async {
+                let osa = Process()
+                osa.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+                osa.arguments = ["-e", "do shell script \"\(escapedCmd)\" with administrator privileges"]
+                do {
+                    try osa.run()
+                    osa.waitUntilExit()
+                    continuation.resume(returning: osa.terminationStatus)
+                } catch {
+                    continuation.resume(returning: -1)
+                }
+            }
+        }
+
+        let detach = Process()
+        detach.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
+        detach.arguments = ["detach", mountPoint.path, "-quiet"]
+        try? detach.run()
+        detach.waitUntilExit()
+        try? FileManager.default.removeItem(at: dmgURL)
+
+        guard authStatus == 0 else {
+            // Пользователь отменил ввод пароля или произошла ошибка прав
+            throw NSError(domain: "iTorUpdater", code: 3)
+        }
+
+        let relaunch = Process()
+        relaunch.executableURL = URL(fileURLWithPath: "/usr/bin/open")
+        relaunch.arguments = ["-n", targetApp.path]
+        try relaunch.run()
+
+        exit(0)
     }
     private static func pickBestDMGURL(from assets: [[String: Any]], version: String, baseReleasesURL: URL) -> URL {
         let urls: [(String, URL)] = assets.compactMap {
