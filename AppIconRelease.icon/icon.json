@@ -10,6 +10,7 @@
           "opacity" : 0.53
         },
         {
+          "hidden" : false,
           "image-name" : "itor_emblem копия.png",
           "name" : "itor_emblem копия",
           "opacity" : 0.53
