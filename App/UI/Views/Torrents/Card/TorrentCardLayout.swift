@@ -5,11 +5,11 @@ import SwiftUI
 
 nonisolated enum TorrentCardLayout {
     /// The card's corners, which its shape and the demo cards' shadow follow.
-    static let cornerRadius: CGFloat = 18
+    static let cornerRadius: CGFloat = 22
     /// Between the card's edge and what it shows. The metric plates are
     /// rounded by 8 pt and the selection mark is 16 pt, so both follow the
     /// card's corner.
-    static let contentInset: CGFloat = 10
+    static let contentInset: CGFloat = 14
     static let statusTitleWidth: CGFloat = 150
     /// Layout slot shared with the 16 pt title and selection mark.
     static let expandButtonSize: CGFloat = 16

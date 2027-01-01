@@ -17,7 +17,7 @@ struct TorrentListView: View {
     /// Delete in the list: the same choice as the toolbar's trash button.
     let onRemoveSelected: () -> Void
 
-    private nonisolated static let horizontalContentPadding = BottomChipLayout.cardGap
+    private nonisolated static let horizontalContentPadding: CGFloat = 18
     @State private var expandedMetricsWidth = ExpandedMetricsWidth()
     @FocusState private var isListFocused: Bool
     /// Moves the list with a card and after cards that leave; see the type.
@@ -66,7 +66,7 @@ struct TorrentListView: View {
             let minimumHeight = roomWhileContentShrinks == 0
                 ? scrollDriver.minimumHeightWhileRemoving(remainingCount: ids.count) : 0
             ScrollView {
-                VStack(spacing: 8) {
+                VStack(spacing: 14) {
                     if showsUpdateMessage {
                         UpdateNoticeView(fillsWidth: true)
                             .transition(reduceMotion ? .opacity : Motion.cardListItem)
@@ -189,7 +189,7 @@ struct TorrentListView: View {
                 // padding and sat in the middle, and the last card, leaving from
                 // it, was cut off there and slid to the right.
                 .frame(maxWidth: .infinity, alignment: .top)
-                .padding(.top, 8)
+                .padding(.top, 14)
                 .padding(.horizontal, Self.horizontalContentPadding)
                 .padding(.bottom, bottomContentPadding)
                 .animation(Motion.cardListMutation, value: ids)
