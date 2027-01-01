@@ -25,10 +25,18 @@
 </p>
 
 <p align="center">
-  <img src=".github/assets/itor-screen-main.png" width="49%" alt="iTor main window with frosted-glass sidebar" />
-  <img src=".github/assets/itor-screen-inspector.png" width="49%" alt="iTor torrent file inspector sheet" /><br/>
-  <img src=".github/assets/itor-screen-create.png" width="49%" alt="iTor built-in torrent creator" />
-  <img src=".github/assets/itor-screen-settings.png" width="49%" alt="iTor frosted-glass settings window" />
+  <img src=".github/assets/itor-screen-main.png" alt="iTor Main Window (Translucent)" width="48%" />
+  <img src=".github/assets/itor-screen-opaque.png" alt="iTor Main Window (Opaque Mode)" width="48%" />
+</p>
+
+<p align="center">
+  <img src=".github/assets/itor-screen-create.png" alt="Create Torrent" width="48%" />
+  <img src=".github/assets/itor-screen-inspector.png" alt="Torrent Inspector" width="48%" />
+</p>
+
+<p align="center">
+  <img src=".github/assets/itor-screen-about.png" alt="About & Auto-Updater" width="48%" />
+  <img src=".github/assets/itor-screen-settings.png" alt="Downloads Settings" width="48%" />
 </p>
 
 ## What's New in v1.4.0
