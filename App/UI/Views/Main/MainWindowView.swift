@@ -156,14 +156,14 @@ struct MainWindowView: View {
                 ITorSidebarView(
                     selectedFilter: $store.sidebarFilter,
                     localeOverride: store.preferences.localeOverride,
+                    usesTranslucentInterface: store.preferences.usesTranslucentInterface,
                     counts: sidebarFilterCounts,
                     onCreateTorrent: { store.presentCreateTorrentSheet() },
                     onOpenSettings: { openSettings() }
                 )
+
+                .ignoresSafeArea(edges: .top)
                 .transition(.move(edge: .leading).combined(with: .opacity))
-                
-                Divider()
-                    .opacity(0)
             }
             
             ZStack(alignment: .bottom) {
@@ -332,7 +332,7 @@ struct MainWindowView: View {
         // never changes under a stage transition; what a stage does not allow
         // is only disabled.
         .toolbar {
-            ToolbarItemGroup(placement: .navigation) {
+            ToolbarItem(placement: .navigation) {
                 ToolbarButton(
                     title: L10n.string(
                         "toolbar.toggle_sidebar",
@@ -347,6 +347,8 @@ struct MainWindowView: View {
                     }
                 }
                 
+            }
+            ToolbarItemGroup(placement: .primaryAction) {
                 ToolbarButton(
                     title: L10n.string(
                         "toolbar.add",
@@ -462,6 +464,8 @@ struct MainWindowView: View {
             )
             .allowsHitTesting(false)
         }
+        .background(Colors.backgroundWindow)
+        .containerBackground(Colors.backgroundWindow, for: .window)
         .environment(\.locale, L10n.locale(for: store.preferences.localeOverride))
         .shatlTypographyProfile(localeOverride: store.preferences.localeOverride)
     }
@@ -1599,12 +1603,14 @@ private struct CreateTorrentSheet: View {
 private struct ITorSidebarView: View {
     @Binding var selectedFilter: TorrentSidebarFilter
     let localeOverride: LocaleOverride
+    let usesTranslucentInterface: Bool
     let counts: [TorrentSidebarFilter: Int]
     let onCreateTorrent: () -> Void
     let onOpenSettings: () -> Void
-    
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 3) {
+            Spacer()
+                .frame(height: 36)
             ForEach(TorrentSidebarFilter.allCases) { filter in
                 ITorSidebarRow(
                     title: filter.title(localeOverride: localeOverride),
@@ -1613,54 +1619,53 @@ private struct ITorSidebarView: View {
                     isSelected: selectedFilter == filter
                 )
                 .onTapGesture {
-                    withAnimation(.easeInOut(duration: 0.3)) {
+                    withAnimation(.easeInOut(duration: 0.25)) {
                         selectedFilter = filter
                     }
                 }
             }
-            
             Spacer(minLength: 8)
-            Divider().opacity(0).padding(.vertical, 6)
-            
             Button(action: onCreateTorrent) {
-                HStack(spacing: 8) {
+                HStack(spacing: 9) {
                     Image(systemName: "plus.square.on.square")
-                        .font(.system(size: 13))
+                        .font(.system(size: 13.5, weight: .medium))
                         .foregroundStyle(.secondary)
+                        .frame(width: 18)
                     Text(L10n.string("menu.create_torrent", localeOverride: localeOverride, defaultValue: "Создать торрент…"))
-                        .font(.system(size: 12.5))
-                        .lineLimit(1)
-                    Spacer()
-                }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(.secondary)
-            
-            Button(action: onOpenSettings) {
-                HStack(spacing: 8) {
-                    Image(systemName: "gearshape")
                         .font(.system(size: 13))
-                        .foregroundStyle(.secondary)
-                    Text(L10n.string("menu.settings", localeOverride: localeOverride, defaultValue: "Настройки…"))
-                        .font(.system(size: 12.5))
                         .lineLimit(1)
                     Spacer()
                 }
                 .padding(.horizontal, 10)
-                .padding(.vertical, 6)
+                .padding(.vertical, 6.5)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.primary.opacity(0.85))
+            Button(action: onOpenSettings) {
+                HStack(spacing: 9) {
+                    Image(systemName: "gearshape")
+                        .font(.system(size: 13.5, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 18)
+                    Text(L10n.string("menu.settings", localeOverride: localeOverride, defaultValue: "Настройки…"))
+                        .font(.system(size: 13))
+                        .lineLimit(1)
+                    Spacer()
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6.5)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(.primary.opacity(0.85))
         }
-        .padding(.top, 10)
-        .padding(.bottom, 12)
+        .padding(.top, 8)
+        .padding(.bottom, 10)
         .padding(.horizontal, 8)
-        .frame(width: 194)
+        .frame(width: 204)
         .frame(maxHeight: .infinity)
+        
     }
 }
 
@@ -1670,38 +1675,32 @@ private struct ITorSidebarRow: View {
     let count: Int
     let isSelected: Bool
     @State private var isHovered = false
-    
     var body: some View {
-        HStack(spacing: 8) {
-            Capsule()
-                .fill(Color.accentColor)
-                .frame(width: 3, height: 16)
-                .opacity(isSelected ? 1 : 0)
-                .animation(.easeInOut(duration: 0.25), value: isSelected)
-            
-            Label { Text(title) } icon: { Image(systemName: systemImage) }
+        HStack(spacing: 9) {
+            Image(systemName: systemImage)
+                .font(.system(size: 13.5, weight: isSelected ? .semibold : .medium))
+                .foregroundStyle(isSelected ? Color.blue : Color.blue.opacity(0.9))
+                .frame(width: 18)
+            Text(title)
                 .font(.system(size: 13, weight: isSelected ? .semibold : .regular))
                 .lineLimit(1)
                 .truncationMode(.tail)
-                .foregroundStyle(isSelected ? .primary : (isHovered ? Color.primary.opacity(0.85) : .secondary))
-            
+                .foregroundStyle(isSelected ? .primary : (isHovered ? Color.primary.opacity(0.92) : Color.primary.opacity(0.78)))
             Spacer(minLength: 4)
-            
             if count > 0 {
                 Text("\(count)")
                     .font(.system(size: 11, weight: .medium, design: .monospaced))
                     .foregroundStyle(isSelected ? .primary : .secondary)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 1.5)
-                    .background(Capsule().fill(Color.primary.opacity(isSelected ? 0.12 : 0.06)))
+                    .background(Capsule().fill(Color.primary.opacity(isSelected ? 0.14 : 0.06)))
             }
         }
-        .padding(.leading, 6)
-        .padding(.trailing, 10)
-        .padding(.vertical, 6)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6.5)
         .background(
-            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                .fill(isSelected ? Color.accentColor.opacity(0.18) : (isHovered ? Color.primary.opacity(0.08) : Color.clear))
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(isSelected ? Color.primary.opacity(0.14) : (isHovered ? Color.primary.opacity(0.07) : Color.clear))
         )
         .contentShape(Rectangle())
         .onHover { hovering in

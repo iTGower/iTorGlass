@@ -223,6 +223,20 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate, ObservableObje
               !className.contains("Popover"),
               !className.contains("MenuWindow"),
               window.level == .normal else { return }
+        let isAboutWindow = className.contains("About")
+            || window.title.isEmpty
+            || window.title.hasPrefix("About")
+            || window.title.hasPrefix("О программе")
+            || window.title.hasPrefix("Über")
+            || window.title.hasPrefix("Acerca")
+            || window.title.hasPrefix("À propos")
+            || window.title.hasPrefix("关于")
+        if isAboutWindow {
+            window.isOpaque = true
+            window.backgroundColor = .windowBackgroundColor
+            window.titlebarAppearsTransparent = false
+            return
+        }
         let translucent = isTranslucentInterfaceEnabled
         if window.isOpaque != !translucent {
             window.isOpaque = !translucent

@@ -51,11 +51,21 @@ struct OnboardingWindowSizeLock: NSViewRepresentable {
 
     final class LockingView: NSView {
         weak var coordinator: Coordinator?
+        private var dragMonitor: Any?
+
+        override func viewWillMove(toWindow newWindow: NSWindow?) {
+            if newWindow == nil, let dragMonitor {
+                NSEvent.removeMonitor(dragMonitor)
+                self.dragMonitor = nil
+            }
+            super.viewWillMove(toWindow: newWindow)
+        }
 
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
             guard let window else { return }
             coordinator?.lock(window: window)
+            installDragMonitorIfNeeded()
         }
 
         override func layout() {
@@ -63,6 +73,19 @@ struct OnboardingWindowSizeLock: NSViewRepresentable {
             // A step transition can make SwiftUI reconfigure standard window
             // buttons without moving this view to a different window.
             coordinator?.enforceWindowLock()
+        }
+
+        private func installDragMonitorIfNeeded() {
+            guard dragMonitor == nil else { return }
+            dragMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseDragged) { [weak self] event in
+                guard let self,
+                      let window = self.window,
+                      event.window === window else {
+                    return event
+                }
+                window.performDrag(with: event)
+                return nil
+            }
         }
     }
 
@@ -193,6 +216,12 @@ struct OnboardingWindowSizeLock: NSViewRepresentable {
             }
             if window.titleVisibility != .hidden {
                 window.titleVisibility = .hidden
+            }
+            if !window.isMovable {
+                window.isMovable = true
+            }
+            if !window.isMovableByWindowBackground {
+                window.isMovableByWindowBackground = true
             }
             let lockedContentSize = OnboardingWindowLayout.contentSize(for: window)
             if window.contentMinSize != lockedContentSize {
