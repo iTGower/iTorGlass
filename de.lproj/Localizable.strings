@@ -911,3 +911,11 @@
 "menu.create_torrent" = "Torrent erstellen…";
 "menu.settings" = "Einstellungen…";
 "menu.view.translucent_interface" = "Transparenter Modus";
+"settings.about.check_updates" = "Nach Updates suchen";
+"settings.about.up_to_date" = "iTor ist auf dem neuesten Stand";
+"settings.about.update_available" = "Version %@ ist verfügbar";
+"settings.about.download" = "Laden";
+"settings.about.update_failed" = "Suche nach Updates fehlgeschlagen";
+"settings.about.install_relaunch" = "Aktualisieren & neu starten";
+"settings.about.downloading" = "Laden %d%%…";
+"settings.about.installing" = "Installieren & neu starten…";

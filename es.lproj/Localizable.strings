@@ -911,3 +911,11 @@
 "menu.create_torrent" = "Crear torrent…";
 "menu.settings" = "Ajustes…";
 "menu.view.translucent_interface" = "Interfaz translúcida";
+"settings.about.check_updates" = "Buscar actualizaciones";
+"settings.about.up_to_date" = "Tienes la última versión";
+"settings.about.update_available" = "Versión %@ disponible";
+"settings.about.download" = "Descargar";
+"settings.about.update_failed" = "No se pudieron buscar actualizaciones";
+"settings.about.install_relaunch" = "Actualizar y reiniciar";
+"settings.about.downloading" = "Descargando %d%%…";
+"settings.about.installing" = "Instalando y reiniciando…";

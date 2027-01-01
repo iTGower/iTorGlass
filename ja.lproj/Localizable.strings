@@ -900,3 +900,11 @@
 "menu.create_torrent" = "トレントを作成…";
 "menu.settings" = "設定…";
 "menu.view.translucent_interface" = "半透明インターフェース";
+"settings.about.check_updates" = "アップデートを確認";
+"settings.about.up_to_date" = "最新バージョンです";
+"settings.about.update_available" = "バージョン %@ が利用可能です";
+"settings.about.download" = "ダウンロード";
+"settings.about.update_failed" = "アップデートを確認できませんでした";
+"settings.about.install_relaunch" = "アップデートして再起動";
+"settings.about.downloading" = "ダウンロード中 %d%%…";
+"settings.about.installing" = "インストールして再起動中…";

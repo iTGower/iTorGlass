@@ -933,3 +933,11 @@
 "menu.create_torrent" = "Создать торрент…";
 "menu.settings" = "Настройки…";
 "menu.view.translucent_interface" = "Прозрачный интерфейс";
+"settings.about.check_updates" = "Проверить обновления";
+"settings.about.up_to_date" = "Установлена последняя версия";
+"settings.about.update_available" = "Доступна версия %@";
+"settings.about.download" = "Скачать";
+"settings.about.update_failed" = "Не удалось проверить обновления";
+"settings.about.install_relaunch" = "Обновить и перезапустить";
+"settings.about.downloading" = "Скачивание %d%%…";
+"settings.about.installing" = "Установка и перезапуск…";
