@@ -453,7 +453,7 @@
 					"$(PROJECT_DIR)/Vendor/Artifacts/openssl/macos-arm64/lib",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 15.6;
-				MARKETING_VERSION = 1.3.0;
+				MARKETING_VERSION = 1.4.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ltorrent-rasterbar",
