@@ -33,11 +33,11 @@ struct MainWindowView: View {
     /// The content height of the locked onboarding window; until the lock
     /// knows the window, the onboarding takes the height it is given.
     @State private var onboardingContentHeight: CGFloat?
-
+    
     init(notificationAuthorization: MacNotificationAuthorizationRequester? = nil) {
         self.notificationAuthorization = notificationAuthorization
     }
-
+    
     private var currentStage: MainWindowStage {
         MainWindowStage.current(
             hasLoadedInitialSession: store.hasLoadedInitialSession,
@@ -45,28 +45,28 @@ struct MainWindowView: View {
             hasRows: showsRows
         )
     }
-
+    
     /// In Debug the list may stand aside for the empty state, see
     /// `AppStore.debugShowsEmptyList`.
     private var showsRows: Bool {
-        #if DEBUG
+#if DEBUG
         if store.debugShowsEmptyList { return false }
-        #endif
+#endif
         return !store.torrentRowIDs.isEmpty
     }
-
+    
     private var displayedSessionLoadIssue: SessionLoadIssue? {
-        #if DEBUG
+#if DEBUG
         return store.sessionLoadIssue ?? store.debugSessionLoadIssuePreview
-        #else
+#else
         return store.sessionLoadIssue
-        #endif
+#endif
     }
-
+    
     private var stage: MainWindowStage {
         displayedStage ?? currentStage
     }
-
+    
     private var isAddTorrentEntryPresented: Binding<Bool> {
         Binding(
             get: { store.presentedModal == .addTorrentEntry },
@@ -77,7 +77,7 @@ struct MainWindowView: View {
             }
         )
     }
-
+    
     var body: some View {
         Group {
             if store.onboardingPresentation.isPresented {
@@ -87,7 +87,7 @@ struct MainWindowView: View {
             }
         }
         .modifier(AutomaticQuitPresentation(coordinator: store.automaticQuit, locale: store.preferences.localeOverride,
-            onCancel: store.cancelAutomaticQuitByUser, onReopen: store.mainWindowReopened))
+                                            onCancel: store.cancelAutomaticQuitByUser, onReopen: store.mainWindowReopened))
         .onChange(of: store.hasLoadedInitialSession) { _, hasLoadedInitialSession in
             guard hasLoadedInitialSession else { return }
             store.presentInitialOnboardingIfNeeded()
@@ -102,11 +102,11 @@ struct MainWindowView: View {
         .onChange(of: store.isRestoringSession, initial: true) { _, isRestoringSession in
             updateRestoreStatus(isRestoringSession: isRestoringSession)
         }
-        #if DEBUG
+#if DEBUG
         .onChange(of: store.debugRestoreStatusPreviewRequestID) { _, _ in
             previewRestoreStatusForDebug()
         }
-        #endif
+#endif
         .onChange(of: store.sessionPersistenceIssue, initial: true) { _, newIssue in
             updateSessionPersistenceMessage(to: newIssue)
         }
@@ -127,7 +127,7 @@ struct MainWindowView: View {
         .onAppear {
             store.bootstrapRuntimeState()
             store.presentInitialOnboardingIfNeeded()
-
+            
             if store.preferences.hasCompletedOnboarding {
                 requestNativeNotificationAuthorizationIfNeeded()
             }
@@ -138,18 +138,18 @@ struct MainWindowView: View {
             dropExitTask?.cancel()
         }
     }
-
+    
     private func automaticQuitNotice(_ receipt: AutomaticQuitReceipt) -> some View {
         let locale = store.preferences.localeOverride
         return LineMessageBar(
             title: L10n.string("automatic_quit.receipt.title", localeOverride: locale),
             message: L10n.format("automatic_quit.receipt.body", localeOverride: locale,
-                defaultValue: "%@", RelativeDateFormatter.string(receipt.date, now: Date(), localeOverride: locale)),
+                                 defaultValue: "%@", RelativeDateFormatter.string(receipt.date, now: Date(), localeOverride: locale)),
             tone: .behavior,
             autoDismiss: .init(seconds: 8, locale: locale) { store.dismissAutomaticQuitReceipt(receipt.id) }
         )
     }
-
+    
     private var regularWindowContent: some View {
         HStack(spacing: 0) {
             if isSidebarVisible {
@@ -161,96 +161,130 @@ struct MainWindowView: View {
                     onOpenSettings: { openSettings() }
                 )
                 .transition(.move(edge: .leading).combined(with: .opacity))
-
+                
                 Divider()
-                    .opacity(0.25)
+                    .opacity(0)
             }
-
+            
             ZStack(alignment: .bottom) {
-            VStack(spacing: 0) {
-                if let displayedSessionPersistenceIssue {
-                    sessionPersistenceMessageBar(for: displayedSessionPersistenceIssue)
+                VStack(spacing: 0) {
+                    if let displayedSessionPersistenceIssue {
+                        sessionPersistenceMessageBar(for: displayedSessionPersistenceIssue)
+                            .transition(restoreStatusTransition)
+                            .zIndex(1)
+                    } else if store.showsDelayedStopDiskWait {
+                        LineMessageBar(
+                            title: L10n.string("session.stop.disk_wait.title", localeOverride: store.preferences.localeOverride),
+                            message: L10n.string("session.stop.disk_wait.message", localeOverride: store.preferences.localeOverride),
+                            buttons: [LineMessageBarButton(
+                                title: L10n.string("session.persistence.line.hide", localeOverride: store.preferences.localeOverride),
+                                action: { store.hideDelayedStopDiskWait() }
+                            )]
+                        )
                         .transition(restoreStatusTransition)
                         .zIndex(1)
-                } else if store.showsDelayedStopDiskWait {
-                    LineMessageBar(
-                        title: L10n.string("session.stop.disk_wait.title", localeOverride: store.preferences.localeOverride),
-                        message: L10n.string("session.stop.disk_wait.message", localeOverride: store.preferences.localeOverride),
-                        buttons: [LineMessageBarButton(
-                            title: L10n.string("session.persistence.line.hide", localeOverride: store.preferences.localeOverride),
-                            action: { store.hideDelayedStopDiskWait() }
-                        )]
-                    )
-                    .transition(restoreStatusTransition)
-                    .zIndex(1)
-                } else if showsRestoreStatus {
-                    LineMessageBar(
-                        title: L10n.string("session.restore.title", localeOverride: store.preferences.localeOverride),
-                        message: L10n.string("session.restore.message", localeOverride: store.preferences.localeOverride)
-                    )
-                    .transition(restoreStatusTransition)
-                    .zIndex(1)
-                } else if let notice = store.originalTorrentRemovalNotices.first {
-                    originalTorrentRemovalBar(notice)
+                    } else if showsRestoreStatus {
+                        LineMessageBar(
+                            title: L10n.string("session.restore.title", localeOverride: store.preferences.localeOverride),
+                            message: L10n.string("session.restore.message", localeOverride: store.preferences.localeOverride)
+                        )
                         .transition(restoreStatusTransition)
                         .zIndex(1)
-                } else if let selectionCount = store.selectionCountShownInBar {
-                    // Above the Halo notice: that one comes back once the
-                    // selection is cleared.
-                    TorrentSelectionCountBar(
-                        count: selectionCount,
-                        localeOverride: store.preferences.localeOverride
-                    )
-                    .transition(restoreStatusTransition)
-                    .zIndex(1)
-                } else if let receipt = store.automaticQuitReceipt {
-                    automaticQuitNotice(receipt)
-                        .id(receipt.id)
+                    } else if let notice = store.originalTorrentRemovalNotices.first {
+                        originalTorrentRemovalBar(notice)
+                            .transition(restoreStatusTransition)
+                            .zIndex(1)
+                    } else if let selectionCount = store.selectionCountShownInBar {
+                        // Above the Halo notice: that one comes back once the
+                        // selection is cleared.
+                        TorrentSelectionCountBar(
+                            count: selectionCount,
+                            localeOverride: store.preferences.localeOverride
+                        )
                         .transition(restoreStatusTransition)
                         .zIndex(1)
-                } else if store.isHaloSpeedNoticeVisible {
-                    haloSpeedNoticeBar
-                        .transition(restoreStatusTransition)
-                        .zIndex(1)
-                }
-
-                // The content gives way to the drop screen by fading and
-                // stays where it is: taken out of the window, the list would
-                // build every card again on its way back. Hidden, it takes no
-                // clicks and no drops, or the empty list's link field would
-                // catch a dragged link itself.
-                contentView
-                    .opacity(displayedDropOffer == nil ? 1 : 0)
-                    .allowsHitTesting(displayedDropOffer == nil)
-                    .overlay {
-                        if let displayedDropOffer {
-                            MainWindowDropScreen(
-                                offer: displayedDropOffer,
-                                localeOverride: store.preferences.localeOverride
-                            )
-                            .transition(stageTransition)
-                        }
+                    } else if let receipt = store.automaticQuitReceipt {
+                        automaticQuitNotice(receipt)
+                            .id(receipt.id)
+                            .transition(restoreStatusTransition)
+                            .zIndex(1)
+                    } else if store.isHaloSpeedNoticeVisible {
+                        haloSpeedNoticeBar
+                            .transition(restoreStatusTransition)
+                            .zIndex(1)
                     }
+                    
+                    // The content gives way to the drop screen by fading and
+                    // stays where it is: taken out of the window, the list would
+                    // build every card again on its way back. Hidden, it takes no
+                    // clicks and no drops, or the empty list's link field would
+                    // catch a dragged link itself.
+                    contentView
+                        .opacity(displayedDropOffer == nil ? 1 : 0)
+                        .allowsHitTesting(displayedDropOffer == nil)
+                        .overlay {
+                            if let displayedDropOffer {
+                                MainWindowDropScreen(
+                                    offer: displayedDropOffer,
+                                    localeOverride: store.preferences.localeOverride
+                                )
+                                .transition(stageTransition)
+                            }
+                        }
+                        .animation(Motion.mainContentMode, value: displayedDropOffer)
+                }
+                .animation(Motion.sessionRestoreStatusBar, value: store.automaticQuitReceipt)
+                .animation(Motion.sessionRestoreStatusBar, value: store.isHaloSpeedNoticeVisible)
+                .animation(Motion.sessionRestoreStatusBar, value: store.originalTorrentRemovalNotices.first)
+                .animation(Motion.sessionRestoreStatusBar, value: store.selectionCountShownInBar != nil)
+                
+                TorrentTransferSummaryLayer(model: store.torrentTransferSummary)
+                    .environment(
+                        \.shatlRollsMetricDigits,
+                         store.preferences.rollsNumberChanges && store.cardSimplification < .lightest
+                    )
+                    .opacity(displayedDropOffer == nil ? 1 : 0)
                     .animation(Motion.mainContentMode, value: displayedDropOffer)
-            }
-            .animation(Motion.sessionRestoreStatusBar, value: store.automaticQuitReceipt)
-            .animation(Motion.sessionRestoreStatusBar, value: store.isHaloSpeedNoticeVisible)
-            .animation(Motion.sessionRestoreStatusBar, value: store.originalTorrentRemovalNotices.first)
-            .animation(Motion.sessionRestoreStatusBar, value: store.selectionCountShownInBar != nil)
-
-            TorrentTransferSummaryLayer(model: store.torrentTransferSummary)
-                .environment(
-                    \.shatlRollsMetricDigits,
-                    store.preferences.rollsNumberChanges && store.cardSimplification < .lightest
-                )
-                .opacity(displayedDropOffer == nil ? 1 : 0)
-                .animation(Motion.mainContentMode, value: displayedDropOffer)
-
-            BottomStatusPanel(model: store.torrentListStatus,
-                isListVisible: allowsBottomStatusPanel,
-                locale: store.preferences.localeOverride)
+                
+                BottomStatusPanel(model: store.torrentListStatus,
+                                  isListVisible: allowsBottomStatusPanel,
+                                  locale: store.preferences.localeOverride)
                 .equatable()
-        }
+                
+                // Finder-style header: muted, frosted glass with a soft gradient edge in the toolbar area
+                GeometryReader { geo in
+                    let topInset = max(geo.safeAreaInsets.top, 44)
+                    VStack(spacing: 0) {
+                        Group {
+                            if store.preferences.usesTranslucentInterface {
+                                Rectangle()
+                                    .fill(.ultraThinMaterial)
+                                    .opacity(0.85)
+                            } else {
+                                Rectangle()
+                                    .fill(Colors.backgroundWindow)
+                            }
+                        }
+                        .frame(height: topInset + 6)
+                        .mask(
+                            LinearGradient(
+                                stops: [
+                                    .init(color: .black, location: 0.0),
+                                    .init(color: .black.opacity(0.78), location: 0.68),
+                                    .init(color: .black.opacity(0.0), location: 1.0)
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                        
+                        Spacer(minLength: 0)
+                    }
+                    .ignoresSafeArea(edges: .top)
+                    .allowsHitTesting(false)
+                }
+                .zIndex(2)
+            }
         }
         .containerBackground(
             store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow),
@@ -291,7 +325,7 @@ struct MainWindowView: View {
             WindowChromeConfigurator(
                 isSearchEnabled: stage.allowsListActions,
                 hidesTitle: stage == .empty && !store.showsUpdateMessage
-                    && store.preferences.preferredBrandMark == .wordmark
+                && store.preferences.preferredBrandMark == .wordmark
             )
         )
         // The same buttons and search in every stage, so the top of the window
@@ -312,7 +346,7 @@ struct MainWindowView: View {
                         isSidebarVisible.toggle()
                     }
                 }
-
+                
                 ToolbarButton(
                     title: L10n.string(
                         "toolbar.add",
@@ -324,11 +358,11 @@ struct MainWindowView: View {
                 ) {
                     store.presentAddTorrentEntry()
                 }
-
+                
                 // For several selected downloads: Start while any of them
                 // is stopped, Stop once all of them run.
                 let startsSelection = store.toolbarRunAction == .start
-
+                
                 ToolbarButton(
                     title: L10n.string(
                         startsSelection ? "toolbar.start" : "toolbar.stop",
@@ -340,7 +374,7 @@ struct MainWindowView: View {
                 ) {
                     store.toggleSelectedTorrentsRunningState()
                 }
-
+                
                 ToolbarButton(
                     title: L10n.string(
                         "toolbar.delete",
@@ -382,7 +416,7 @@ struct MainWindowView: View {
                 placement: .modal,
                 onValidationError: presentAddTorrentEntryAlert
             )
-                .environmentObject(store)
+            .environmentObject(store)
         }
         .sheet(isPresented: $store.isCreateTorrentSheetPresented) {
             CreateTorrentSheet()
@@ -409,7 +443,7 @@ struct MainWindowView: View {
             )
         }
     }
-
+    
     private var onboardingRoot: some View {
         OnboardingFlowView(
             localeOverride: store.preferences.localeOverride,
@@ -426,18 +460,18 @@ struct MainWindowView: View {
                 onWindowClose: completeOnboarding,
                 onContentHeightChange: { onboardingContentHeight = $0 }
             )
-                .allowsHitTesting(false)
+            .allowsHitTesting(false)
         }
         .environment(\.locale, L10n.locale(for: store.preferences.localeOverride))
         .shatlTypographyProfile(localeOverride: store.preferences.localeOverride)
     }
-
+    
     private var allowsBottomStatusPanel: Bool {
         stage == .list && currentStage == .list && displayedDropOffer == nil
-            && !store.showsUpdateMessage && !store.isRestoringSession
-            && !store.torrentRowIDs(matching: searchText).isEmpty
+        && !store.showsUpdateMessage && !store.isRestoringSession
+        && !store.torrentRowIDs(matching: searchText).isEmpty
     }
-
+    
     @ViewBuilder
     private var contentView: some View {
         ZStack(alignment: .topLeading) {
@@ -459,17 +493,17 @@ struct MainWindowView: View {
                     .opacity(store.showsUpdateMessage ? 0 : 1)
                     .allowsHitTesting(!store.showsUpdateMessage)
                     .accessibilityHidden(store.showsUpdateMessage)
-
+                    
                     if store.showsUpdateMessage {
                         ScrollView {
                             UpdateNoticeView()
                                 .padding(24)
                         }
-                            .defaultScrollAnchor(.center, for: .alignment)
-                            .scrollBounceBehavior(.basedOnSize)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .transition(stageTransition)
-                            .zIndex(1)
+                        .defaultScrollAnchor(.center, for: .alignment)
+                        .scrollBounceBehavior(.basedOnSize)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .transition(stageTransition)
+                        .zIndex(1)
                     }
                 }
                 .animation(Motion.mainContentMode, value: store.showsUpdateMessage)
@@ -480,16 +514,16 @@ struct MainWindowView: View {
                     searchText: searchText,
                     onRemoveSelected: presentToolbarRemovalDialog
                 )
-                    .transition(stageTransition)
-                    .zIndex(0)
+                .transition(stageTransition)
+                .zIndex(0)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
-
+    
     /// A drop is taken where the add button would work: over the list or
     /// the empty list. With the add window open, it waits there.
-
+    
     private var sidebarFilterCounts: [TorrentSidebarFilter: Int] {
         var result: [TorrentSidebarFilter: Int] = [:]
         for filter in TorrentSidebarFilter.allCases {
@@ -505,19 +539,19 @@ struct MainWindowView: View {
         }
         return result
     }
-
+    
     private var acceptsDrops: Bool {
         (stage == .list || stage == .empty) && store.acceptsDraggedDownloads
     }
-
+    
     private var displayedDropOffer: DraggedDownloadOffer? {
-        #if DEBUG
+#if DEBUG
         return dropOffer ?? store.debugDropOfferPreview
-        #else
+#else
         return dropOffer
-        #endif
+#endif
     }
-
+    
     /// A drop leaves the app it came from in front, Finder or a browser:
     /// the window comes forward first, as it does for a file opened from
     /// Finder, or the add window would open behind that app.
@@ -526,45 +560,45 @@ struct MainWindowView: View {
         NSApp.activate()
         store.addDraggedDownloads(downloads)
     }
-
+    
     private func showDropOffer(_ offer: DraggedDownloadOffer?) {
         showDropOffer(offer, afterDelay: true)
     }
-
+    
     /// The drop screen comes at once and goes after a moment, unless the
     /// drag is back by then; a release takes it away at once.
     private func showDropOffer(_ offer: DraggedDownloadOffer?, afterDelay: Bool) {
         dropExitTask?.cancel()
         dropExitTask = nil
-
+        
         guard offer == nil, afterDelay else {
             dropOffer = offer
             return
         }
-
+        
         dropExitTask = Task { @MainActor in
             try? await Task.sleep(for: Motion.dropScreenExitDelay)
             guard !Task.isCancelled else { return }
             dropOffer = nil
         }
     }
-
+    
     private var stageTransition: AnyTransition {
         reduceMotion ? .opacity : Motion.mainContent
     }
-
+    
     /// The only place the stage changes, always in one transaction with one
     /// animation; a newer target cancels a change still waiting.
     private func updateDisplayedStage(to targetStage: MainWindowStage) {
         stageChangeTask?.cancel()
         stageChangeTask = nil
-
+        
         guard let displayedStage else {
             // The first stage appears as it is, without a transition.
             self.displayedStage = targetStage
             return
         }
-
+        
         switch MainWindowStageStep.step(from: displayedStage, to: targetStage) {
         case .stay:
             break
@@ -582,20 +616,20 @@ struct MainWindowView: View {
             }
         }
     }
-
+    
     private func showStage(_ stage: MainWindowStage) {
         withAnimation(Motion.mainContentMode) {
             displayedStage = stage
         }
     }
-
+    
     private var restoreStatusTransition: AnyTransition {
         if reduceMotion {
             return .opacity
         }
         return .move(edge: .top).combined(with: .opacity)
     }
-
+    
     private func updateRestoreStatus(isRestoringSession: Bool) {
         if isRestoringSession {
             beginRestoreStatusDelay()
@@ -603,37 +637,37 @@ struct MainWindowView: View {
             hideRestoreStatusOnceRead()
         }
     }
-
+    
     private func beginRestoreStatusDelay() {
         restoreStatusTask?.cancel()
         guard !showsRestoreStatus else { return }
-
+        
         restoreStatusTask = Task {
             do {
                 try await Task.sleep(for: .seconds(SessionRestoreStatusTiming.revealDelay))
             } catch {
                 return
             }
-
+            
             guard !Task.isCancelled,
                   store.isRestoringSession,
                   store.hasLoadedInitialSession,
                   store.sessionLoadIssue == nil else {
                 return
             }
-
+            
             restoreStatusShownAt = Date()
             setRestoreStatusVisible(true)
         }
     }
-
+    
     private func hideRestoreStatusOnceRead() {
         restoreStatusTask?.cancel()
         guard showsRestoreStatus else {
             restoreStatusShownAt = nil
             return
         }
-
+        
         let visibleFor = restoreStatusShownAt.map { Date().timeIntervalSince($0) } ?? 0
         let remaining = SessionRestoreStatusTiming.remainingVisibility(visibleFor: visibleFor)
         restoreStatusTask = Task {
@@ -644,14 +678,14 @@ struct MainWindowView: View {
                     return
                 }
             }
-
+            
             guard !Task.isCancelled else { return }
             restoreStatusShownAt = nil
             setRestoreStatusVisible(false)
         }
     }
-
-    #if DEBUG
+    
+#if DEBUG
     /// Plays the message as a launch whose preparation takes three seconds:
     /// it appears after the reveal delay and leaves once read.
     private func previewRestoreStatusForDebug() {
@@ -671,22 +705,22 @@ struct MainWindowView: View {
             hideRestoreStatusOnceRead()
         }
     }
-    #endif
-
+#endif
+    
     private func setRestoreStatusVisible(_ isVisible: Bool) {
         withAnimation(Motion.sessionRestoreStatusBar) {
             showsRestoreStatus = isVisible
         }
     }
-
+    
     private func updateSessionPersistenceMessage(to newIssue: SessionPersistenceIssue?) {
         // A successful Check Again hides the bar itself after the minimum busy time.
         if newIssue == nil, isCheckingSessionPersistence { return }
-
+        
         if displayedSessionPersistenceIssue == nil, newIssue != nil {
             isCheckingSessionPersistence = false
         }
-
+        
         // Only appearing and disappearing animate; a new text stays in place.
         if (displayedSessionPersistenceIssue == nil) != (newIssue == nil) {
             withAnimation(Motion.sessionRestoreStatusBar) {
@@ -695,7 +729,7 @@ struct MainWindowView: View {
         } else {
             displayedSessionPersistenceIssue = newIssue
         }
-
+        
         // VoiceOver reads alerts on its own, but not an inline line message.
         if let newIssue {
             let locale = store.preferences.localeOverride
@@ -704,7 +738,7 @@ struct MainWindowView: View {
             ).post()
         }
     }
-
+    
     private func sessionPersistenceMessageBar(for issue: SessionPersistenceIssue) -> some View {
         let locale = store.preferences.localeOverride
         var buttons: [LineMessageBarButton] = []
@@ -723,7 +757,7 @@ struct MainWindowView: View {
         return LineMessageBar(title: issue.title(localeOverride: locale),
                               message: issue.message(localeOverride: locale), buttons: buttons)
     }
-
+    
     /// Removal failures use the same message layout as the other notices.
     private func originalTorrentRemovalBar(_ notice: OriginalTorrentRemovalNotice) -> some View {
         let locale = store.preferences.localeOverride
@@ -743,7 +777,7 @@ struct MainWindowView: View {
         ))
         return LineMessageBar(title: notice.title(locale: locale), message: notice.message(locale: locale), buttons: buttons)
     }
-
+    
     private var haloSpeedNoticeBar: some View {
         LineMessageBar(
             title: L10n.string("halo_notice.title", localeOverride: store.preferences.localeOverride),
@@ -756,7 +790,7 @@ struct MainWindowView: View {
             )
         )
     }
-
+    
     /// Kept apart so a test can measure them in every language.
     static func haloSpeedNoticeButtons(
         localeOverride: LocaleOverride,
@@ -779,22 +813,22 @@ struct MainWindowView: View {
             ),
         ]
     }
-
+    
     private func checkSessionPersistenceAgain() {
         guard !isCheckingSessionPersistence else { return }
         isCheckingSessionPersistence = true
-
+        
         Task {
             let clock = ContinuousClock()
             let startedAt = clock.now
             await store.recheckSessionPersistence()
-
+            
             // The check takes milliseconds; a minimum busy time avoids a flicker.
             let remaining = Motion.busyButtonMinimumDuration - startedAt.duration(to: clock.now)
             if remaining > .zero {
                 try? await Task.sleep(for: remaining)
             }
-
+            
             if store.sessionPersistenceIssue == nil {
                 // The bar leaves while its button still reads "Checking…".
                 withAnimation(Motion.sessionRestoreStatusBar) {
@@ -805,28 +839,28 @@ struct MainWindowView: View {
             }
         }
     }
-
+    
     private func presentAddTorrentEntryAlert(_ errorState: TorrentErrorState) {
         store.mainWindowAlerts.acceptInput(title: errorState.title, message: errorState.message)
     }
-
+    
     private func presentToolbarRemovalDialog() {
         TorrentSelectionActions.presentRemovalChoice(in: store)
     }
-
+    
     private func completeOnboarding() {
         store.completeOnboarding()
     }
-
+    
     private func requestNativeNotificationAuthorizationIfNeeded() {
         guard let notificationAuthorization, !didRequestNativeNotificationAuthorization else { return }
-
+        
         didRequestNativeNotificationAuthorization = true
         Task {
             _ = await notificationAuthorization.requestNativeAuthorization()
         }
     }
-
+    
 }
 
 private struct ToolbarButton: View {
@@ -835,7 +869,7 @@ private struct ToolbarButton: View {
     var role: ButtonRole?
     let isDisabled: Bool
     let action: () -> Void
-
+    
     var body: some View {
         Button(role: role, action: action) {
             Label {
@@ -857,17 +891,17 @@ private struct MainWindowAlertHost: NSViewRepresentable {
     let okTitle: String
     let finderTitle: String
     let available: Bool
-
+    
     func makeNSView(context: Context) -> Reader { Reader() }
-
+    
     func updateNSView(_ view: Reader, context: Context) {
         view.configure(self)
     }
-
+    
     static func dismantleNSView(_ view: Reader, coordinator: ()) {
         view.detach()
     }
-
+    
     final class Reader: NSView {
         private var host: MainWindowAlertHost?
         private var subscription: AnyCancellable?
@@ -876,7 +910,7 @@ private struct MainWindowAlertHost: NSViewRepresentable {
         private var scheduled = false
         private var checkingFinderPresentationID: UUID?
         private var pendingFinderPresentationID: UUID?
-
+        
         func configure(_ value: MainWindowAlertHost) {
             let changed = host?.queue !== value.queue
             let becameAvailable = host?.available != true && value.available
@@ -889,7 +923,7 @@ private struct MainWindowAlertHost: NSViewRepresentable {
             if changed { TorrentRemovalDialogPresenter.registerMainWindow(self, for: value.queue) }
             if changed || becameAvailable { schedule() }
         }
-
+        
         override func viewWillMove(toWindow newWindow: NSWindow?) {
             if newWindow !== window {
                 NotificationCenter.default.removeObserver(self)
@@ -897,7 +931,7 @@ private struct MainWindowAlertHost: NSViewRepresentable {
             }
             super.viewWillMove(toWindow: newWindow)
         }
-
+        
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
             guard let window else { return }
@@ -914,7 +948,7 @@ private struct MainWindowAlertHost: NSViewRepresentable {
             center.addObserver(self, selector: #selector(windowChanged), name: NSApplication.didUnhideNotification, object: nil)
             schedule()
         }
-
+        
         func detach() {
             NotificationCenter.default.removeObserver(self)
             subscription = nil
@@ -922,25 +956,25 @@ private struct MainWindowAlertHost: NSViewRepresentable {
             TorrentRemovalDialogPresenter.unregisterMainWindow(self, for: host?.queue)
             host = nil
         }
-
+        
         isolated deinit { detach() }
-
+        
         @objc private func returned() {
             pendingFinderPresentationID = nil
             schedule()
         }
-
+        
         @objc private func windowChanged() {
             if window?.isVisible != true { interrupt() }
             else { schedule() }
         }
-
+        
         private func clearActive() {
             if let escapeMonitor { NSEvent.removeMonitor(escapeMonitor) }
             escapeMonitor = nil
             active = nil
         }
-
+        
         @objc private func interrupt() {
             checkingFinderPresentationID = nil
             pendingFinderPresentationID = nil
@@ -950,7 +984,7 @@ private struct MainWindowAlertHost: NSViewRepresentable {
             let sheet = active.alert.window
             sheet.sheetParent?.endSheet(sheet, returnCode: .abort)
         }
-
+        
         private func schedule() {
             guard !scheduled, active == nil else { return }
             scheduled = true
@@ -960,14 +994,14 @@ private struct MainWindowAlertHost: NSViewRepresentable {
                 self?.presentIfReady()
             }
         }
-
+        
         private func presentIfReady() {
             guard active == nil, checkingFinderPresentationID == nil, pendingFinderPresentationID == nil,
                   let host, host.available,
                   NSApp.isActive, !NSApp.isHidden, let window, window.isVisible,
                   !window.isMiniaturized, window.isKeyWindow, window.attachedSheet == nil,
                   let item = host.queue.present() else { return }
-
+            
             let alert = NSAlert()
             alert.messageText = item.title
             alert.informativeText = item.message
@@ -992,7 +1026,7 @@ private struct MainWindowAlertHost: NSViewRepresentable {
                 self?.finished(id, response: response)
             }
         }
-
+        
         private func finished(_ id: UUID, response: NSApplication.ModalResponse) {
             guard active?.id == id, let host else { return }
             clearActive()
@@ -1040,9 +1074,9 @@ private struct TorrentInspectorSheet: View {
         case files
         case trackers
         case peers
-
+        
         var id: String { rawValue }
-
+        
         var titleKey: LocalizedStringKey {
             switch self {
             case .files: "inspector.tab.files"
@@ -1051,22 +1085,22 @@ private struct TorrentInspectorSheet: View {
             }
         }
     }
-
+    
     @EnvironmentObject private var store: AppStore
     @Environment(\.dismiss) private var dismiss
-
+    
     let torrentID: UUID
-
+    
     @State private var selectedTab: Tab = .files
     @State private var files: [TorrentLiveFile] = []
     @State private var trackers: [TorrentLiveTracker] = []
     @State private var peers: [TorrentLivePeer] = []
     @State private var newTrackerURL = ""
-
+    
     private var torrentTitle: String {
         store.inspectedTorrentTitle
     }
-
+    
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
@@ -1074,9 +1108,9 @@ private struct TorrentInspectorSheet: View {
                     .shatlTypography(Typography.bodyMedium)
                     .foregroundStyle(Colors.typographyPrimary)
                     .lineLimit(1)
-
+                
                 Spacer()
-
+                
                 Picker("", selection: $selectedTab) {
                     ForEach(Tab.allCases) { tab in
                         Text(tab.titleKey).tag(tab)
@@ -1085,7 +1119,7 @@ private struct TorrentInspectorSheet: View {
                 .labelsHidden()
                 .pickerStyle(.segmented)
                 .frame(width: 260)
-
+                
                 Button {
                     dismiss()
                 } label: {
@@ -1097,9 +1131,9 @@ private struct TorrentInspectorSheet: View {
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 14)
-
+            
             Divider()
-
+                .opacity(0)
             Group {
                 switch selectedTab {
                 case .files:
@@ -1124,7 +1158,7 @@ private struct TorrentInspectorSheet: View {
             }
         }
     }
-
+    
     @ViewBuilder
     private var filesTab: some View {
         if files.isEmpty {
@@ -1146,26 +1180,26 @@ private struct TorrentInspectorSheet: View {
                     ))
                     .labelsHidden()
                     .toggleStyle(.checkbox)
-
+                    
                     VStack(alignment: .leading, spacing: 3) {
                         Text(file.relativePath)
                             .shatlTypography(Typography.bodyRegular)
                             .foregroundStyle(file.isSelected ? Colors.typographyPrimary : Colors.typographySecondary)
                             .lineLimit(1)
                             .truncationMode(.middle)
-
+                        
                         ProgressView(value: file.progress)
                             .controlSize(.mini)
                     }
-
+                    
                     Spacer(minLength: 8)
-
+                    
                     VStack(alignment: .trailing, spacing: 2) {
                         Text(ByteCountFormatter.string(fromByteCount: file.totalBytes, countStyle: .file))
                             .shatlTypography(Typography.captionRegular)
                             .foregroundStyle(Colors.typographySecondary)
                             .monospacedDigit()
-
+                        
                         Text("\(Int((file.progress * 100).rounded()))%")
                             .shatlTypography(Typography.captionRegular)
                             .foregroundStyle(Colors.typographyTertiary)
@@ -1177,7 +1211,7 @@ private struct TorrentInspectorSheet: View {
             .listStyle(.inset)
         }
     }
-
+    
     private var trackersTab: some View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
@@ -1186,12 +1220,12 @@ private struct TorrentInspectorSheet: View {
                     .onSubmit {
                         addTrackerAction()
                     }
-
+                
                 Button("inspector.trackers.add") {
                     addTrackerAction()
                 }
                 .disabled(newTrackerURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-
+                
                 Button("inspector.trackers.reannounce") {
                     Task {
                         _ = await store.reannounce(id: torrentID)
@@ -1200,9 +1234,9 @@ private struct TorrentInspectorSheet: View {
                 }
             }
             .padding(12)
-
+            
             Divider()
-
+                .opacity(0)
             if trackers.isEmpty {
                 ContentUnavailableView {
                     Label("inspector.trackers.empty", systemImage: "antenna.radiowaves.left.and.right")
@@ -1213,14 +1247,14 @@ private struct TorrentInspectorSheet: View {
                         Circle()
                             .fill(tracker.isWorking ? Color.green : Color.orange)
                             .frame(width: 8, height: 8)
-
+                        
                         VStack(alignment: .leading, spacing: 2) {
                             Text(tracker.url)
                                 .shatlTypography(Typography.bodyRegular)
                                 .foregroundStyle(Colors.typographyPrimary)
                                 .lineLimit(1)
                                 .truncationMode(.middle)
-
+                            
                             if let message = tracker.message, !message.isEmpty {
                                 Text(message)
                                     .shatlTypography(Typography.captionRegular)
@@ -1232,9 +1266,9 @@ private struct TorrentInspectorSheet: View {
                                     .foregroundStyle(Colors.typographySecondary)
                             }
                         }
-
+                        
                         Spacer()
-
+                        
                         if let seeds = tracker.seeds, let peersCount = tracker.peers {
                             Text("S: \(seeds) · P: \(peersCount)")
                                 .shatlTypography(Typography.captionRegular)
@@ -1248,7 +1282,7 @@ private struct TorrentInspectorSheet: View {
             }
         }
     }
-
+    
     @ViewBuilder
     private var peersTab: some View {
         if peers.isEmpty {
@@ -1264,18 +1298,18 @@ private struct TorrentInspectorSheet: View {
                                 .shatlTypography(Typography.bodyRegular)
                                 .foregroundStyle(Colors.typographyPrimary)
                                 .monospacedDigit()
-
+                            
                             if peer.isEncrypted {
                                 Image(systemName: "lock.fill")
                                     .font(.system(size: 10))
                                     .foregroundStyle(Colors.typographySecondary)
                             }
-
+                            
                             Text(peer.isSeed ? "inspector.peers.seed" : "inspector.peers.peer")
                                 .shatlTypography(Typography.captionRegular)
                                 .foregroundStyle(Colors.typographySecondary)
                         }
-
+                        
                         if !peer.client.isEmpty {
                             Text(peer.client)
                                 .shatlTypography(Typography.captionRegular)
@@ -1283,15 +1317,15 @@ private struct TorrentInspectorSheet: View {
                                 .lineLimit(1)
                         }
                     }
-
+                    
                     Spacer()
-
+                    
                     VStack(alignment: .trailing, spacing: 2) {
                         Text("\(Int((peer.progress * 100).rounded()))%")
                             .shatlTypography(Typography.captionRegular)
                             .foregroundStyle(Colors.typographySecondary)
                             .monospacedDigit()
-
+                        
                         HStack(spacing: 8) {
                             if peer.downloadSpeedBytesPerSecond > 0 {
                                 Text("↓ \(ByteCountFormatter.string(fromByteCount: peer.downloadSpeedBytesPerSecond, countStyle: .file))/s")
@@ -1313,7 +1347,7 @@ private struct TorrentInspectorSheet: View {
             .listStyle(.inset)
         }
     }
-
+    
     private func addTrackerAction() {
         let trimmed = newTrackerURL.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
@@ -1323,7 +1357,7 @@ private struct TorrentInspectorSheet: View {
             await reloadData()
         }
     }
-
+    
     private func reloadData() async {
         async let fetchedFiles = store.inspectLiveFiles(id: torrentID)
         async let fetchedTrackers = store.inspectTrackers(id: torrentID)
@@ -1344,9 +1378,9 @@ private struct CreateTorrentSheet: View {
         case mb4 = 4_194_304
         case mb8 = 8_388_608
         case mb16 = 16_777_216
-
+        
         var id: Int32 { rawValue }
-
+        
         var title: String {
             switch self {
             case .auto: L10n.string("create_torrent.piece_size.auto")
@@ -1360,10 +1394,10 @@ private struct CreateTorrentSheet: View {
             }
         }
     }
-
+    
     @EnvironmentObject private var store: AppStore
     @Environment(\.dismiss) private var dismiss
-
+    
     @State private var sourceURL: URL?
     @State private var trackersText = ""
     @State private var pieceSize: PieceSizeOption = .auto
@@ -1373,16 +1407,16 @@ private struct CreateTorrentSheet: View {
     @State private var isCreating = false
     @State private var progress: Double = 0
     @State private var errorMessage: String?
-
+    
     var body: some View {
         VStack(spacing: 0) {
             HStack {
                 Text("create_torrent.title")
                     .shatlTypography(Typography.bodyMedium)
                     .foregroundStyle(Colors.typographyPrimary)
-
+                
                 Spacer()
-
+                
                 Button {
                     dismiss()
                 } label: {
@@ -1395,9 +1429,9 @@ private struct CreateTorrentSheet: View {
             }
             .padding(.horizontal, 18)
             .padding(.vertical, 14)
-
+            
             Divider()
-
+                .opacity(0)
             Form {
                 Section("create_torrent.source.label") {
                     HStack(spacing: 8) {
@@ -1407,26 +1441,26 @@ private struct CreateTorrentSheet: View {
                             .lineLimit(1)
                             .truncationMode(.middle)
                             .frame(maxWidth: .infinity, alignment: .leading)
-
+                        
                         Button("create_torrent.source.choose_folder") {
                             pickSource(canChooseDirectories: true, canChooseFiles: false)
                         }
                         .disabled(isCreating)
-
+                        
                         Button("create_torrent.source.choose_file") {
                             pickSource(canChooseDirectories: false, canChooseFiles: true)
                         }
                         .disabled(isCreating)
                     }
                 }
-
+                
                 Section("create_torrent.trackers.label") {
                     TextEditor(text: $trackersText)
                         .font(.system(size: 12, design: .monospaced))
                         .frame(height: 76)
                         .disabled(isCreating)
                 }
-
+                
                 Section {
                     Picker("create_torrent.piece_size.label", selection: $pieceSize) {
                         ForEach(PieceSizeOption.allCases) { option in
@@ -1434,19 +1468,19 @@ private struct CreateTorrentSheet: View {
                         }
                     }
                     .disabled(isCreating)
-
+                    
                     TextField(LocalizedStringKey("create_torrent.comment.placeholder"), text: $comment)
                         .disabled(isCreating)
-
+                    
                     Toggle("create_torrent.private", isOn: $isPrivate)
                         .disabled(isCreating)
-
+                    
                     Toggle("create_torrent.seed_immediately", isOn: $seedImmediately)
                         .disabled(isCreating)
                 }
             }
             .formStyle(.grouped)
-
+            
             if isCreating {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
@@ -1470,9 +1504,9 @@ private struct CreateTorrentSheet: View {
                     .padding(.horizontal, 18)
                     .padding(.bottom, 10)
             }
-
+            
             Divider()
-
+                .opacity(0)
             HStack {
                 Spacer()
                 Button("create_torrent.button.cancel") {
@@ -1480,7 +1514,7 @@ private struct CreateTorrentSheet: View {
                 }
                 .keyboardShortcut(.cancelAction)
                 .disabled(isCreating)
-
+                
                 Button("create_torrent.button.create") {
                     chooseSaveLocationAndCreate()
                 }
@@ -1494,7 +1528,7 @@ private struct CreateTorrentSheet: View {
         .scrollContentBackground(.hidden)
         .background(store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow))
     }
-
+    
     private func pickSource(canChooseDirectories: Bool, canChooseFiles: Bool) {
         let panel = NSOpenPanel()
         panel.canChooseDirectories = canChooseDirectories
@@ -1505,21 +1539,21 @@ private struct CreateTorrentSheet: View {
             errorMessage = nil
         }
     }
-
+    
     private func chooseSaveLocationAndCreate() {
         guard let sourceURL else { return }
         let savePanel = NSSavePanel()
         savePanel.allowedContentTypes = [.init(filenameExtension: "torrent") ?? .data]
         savePanel.nameFieldStringValue = sourceURL.lastPathComponent + ".torrent"
         savePanel.directoryURL = sourceURL.deletingLastPathComponent()
-
+        
         guard savePanel.runModal() == .OK, let outputURL = savePanel.url else { return }
-
+        
         let trackers = trackersText
             .components(separatedBy: .newlines)
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
-
+        
         let trimmedComment = comment.trimmingCharacters(in: .whitespacesAndNewlines)
         let options = TorrentCreationOptions(
             sourceURL: sourceURL,
@@ -1529,11 +1563,11 @@ private struct CreateTorrentSheet: View {
             isPrivate: isPrivate,
             comment: trimmedComment.isEmpty ? nil : trimmedComment
         )
-
+        
         isCreating = true
         progress = 0
         errorMessage = nil
-
+        
         Task {
             let sourceAccess = sourceURL.startAccessingSecurityScopedResource()
             let outputAccess = outputURL.startAccessingSecurityScopedResource()
@@ -1568,7 +1602,7 @@ private struct ITorSidebarView: View {
     let counts: [TorrentSidebarFilter: Int]
     let onCreateTorrent: () -> Void
     let onOpenSettings: () -> Void
-
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             ForEach(TorrentSidebarFilter.allCases) { filter in
@@ -1584,10 +1618,10 @@ private struct ITorSidebarView: View {
                     }
                 }
             }
-
+            
             Spacer(minLength: 8)
-            Divider().opacity(0.25).padding(.vertical, 6)
-
+            Divider().opacity(0).padding(.vertical, 6)
+            
             Button(action: onCreateTorrent) {
                 HStack(spacing: 8) {
                     Image(systemName: "plus.square.on.square")
@@ -1604,7 +1638,7 @@ private struct ITorSidebarView: View {
             }
             .buttonStyle(.plain)
             .foregroundStyle(.secondary)
-
+            
             Button(action: onOpenSettings) {
                 HStack(spacing: 8) {
                     Image(systemName: "gearshape")
@@ -1636,7 +1670,7 @@ private struct ITorSidebarRow: View {
     let count: Int
     let isSelected: Bool
     @State private var isHovered = false
-
+    
     var body: some View {
         HStack(spacing: 8) {
             Capsule()
@@ -1644,15 +1678,15 @@ private struct ITorSidebarRow: View {
                 .frame(width: 3, height: 16)
                 .opacity(isSelected ? 1 : 0)
                 .animation(.easeInOut(duration: 0.25), value: isSelected)
-
+            
             Label { Text(title) } icon: { Image(systemName: systemImage) }
                 .font(.system(size: 13, weight: isSelected ? .semibold : .regular))
                 .lineLimit(1)
                 .truncationMode(.tail)
                 .foregroundStyle(isSelected ? .primary : (isHovered ? Color.primary.opacity(0.85) : .secondary))
-
+            
             Spacer(minLength: 4)
-
+            
             if count > 0 {
                 Text("\(count)")
                     .font(.system(size: 11, weight: .medium, design: .monospaced))

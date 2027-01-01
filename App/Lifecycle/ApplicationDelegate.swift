@@ -216,16 +216,38 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate, ObservableObje
     }
 
     static func configureWindowChrome(_ window: NSWindow) {
-        guard !(window is NSSavePanel), !(window is NSPanel), window.level == .normal else { return }
+        let className = NSStringFromClass(type(of: window))
+        guard !(window is NSSavePanel),
+              !(window is NSOpenPanel),
+              !className.contains("StatusBar"),
+              !className.contains("Popover"),
+              !className.contains("MenuWindow"),
+              window.level == .normal else { return }
         let translucent = isTranslucentInterfaceEnabled
-        window.isOpaque = !translucent
-        window.backgroundColor = translucent
+        if window.isOpaque != !translucent {
+            window.isOpaque = !translucent
+        }
+        let targetBg = translucent
             ? NSColor.windowBackgroundColor.withAlphaComponent(0.01)
             : .windowBackgroundColor
-        window.titlebarAppearsTransparent = translucent
+        if window.backgroundColor != targetBg {
+            window.backgroundColor = targetBg
+        }
+        if window.titlebarAppearsTransparent != translucent {
+            window.titlebarAppearsTransparent = translucent
+        }
+        if !window.isMovable {
+            window.isMovable = true
+        }
+        if !window.isMovableByWindowBackground {
+            window.isMovableByWindowBackground = true
+        }
         if window.title == "iTor" {
             window.toolbarStyle = .unified
-            window.titlebarSeparatorStyle = translucent ? .none : .automatic
+            let targetSep: NSTitlebarSeparatorStyle = translucent ? .none : .automatic
+            if window.titlebarSeparatorStyle != targetSep {
+                window.titlebarSeparatorStyle = targetSep
+            }
         }
     }
 

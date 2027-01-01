@@ -65,6 +65,7 @@ struct SettingsView: View {
                 .tag(SettingsTab.debug)
             #endif
         }
+        .background(SettingsWindowDragEnabler())
         .containerBackground(store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow), for: .window)
         .toolbarBackground(.visible, for: .windowToolbar)
         .toolbarBackground(store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow), for: .windowToolbar)
@@ -575,5 +576,65 @@ extension LocaleOverride {
         case .simplifiedChinese:
             "settings.localization.language.simplified_chinese"
         }
+    }
+}
+
+private struct SettingsWindowDragEnabler: NSViewRepresentable {
+    final class DragHostingView: NSView {
+        private var dragMonitor: Any?
+
+        override func viewWillMove(toWindow newWindow: NSWindow?) {
+            if newWindow == nil, let dragMonitor {
+                NSEvent.removeMonitor(dragMonitor)
+                self.dragMonitor = nil
+            }
+            super.viewWillMove(toWindow: newWindow)
+        }
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            applyWindowDrag()
+            if window != nil {
+                installDragMonitorIfNeeded()
+            }
+        }
+
+        func applyWindowDrag() {
+            guard let window else { return }
+            ApplicationDelegate.configureWindowChrome(window)
+            window.isMovable = true
+            window.isMovableByWindowBackground = true
+        }
+
+        private func installDragMonitorIfNeeded() {
+            guard dragMonitor == nil else { return }
+            dragMonitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseDragged) { [weak self] event in
+                guard let self,
+                      let window = self.window,
+                      event.window === window else {
+                    return event
+                }
+                // Не перехватываем перетаскивание ползунков (NSSlider) и выделение текста (NSTextView)
+                if let firstResponder = window.firstResponder,
+                   firstResponder is NSTextView || firstResponder is NSSlider {
+                    return event
+                }
+                let loc = event.locationInWindow
+                if let hitView = window.contentView?.superview?.hitTest(loc),
+                   hitView is NSSlider || hitView is NSTextView {
+                    return event
+                }
+                window.performDrag(with: event)
+                return nil
+            }
+        }
+    }
+
+    func makeNSView(context: Context) -> DragHostingView {
+        DragHostingView(frame: .zero)
+    }
+
+    func updateNSView(_ nsView: DragHostingView, context: Context) {
+        nsView.applyWindowDrag()
     }
 }
