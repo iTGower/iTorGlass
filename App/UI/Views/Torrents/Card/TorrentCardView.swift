@@ -1479,7 +1479,7 @@ struct TorrentCardView: View, Equatable {
     private var cardBackground: some View {
         ZStack {
             RoundedRectangle(cornerRadius: TorrentCardLayout.cornerRadius, style: .continuous)
-                .fill(.regularMaterial)
+                .fill(ApplicationDelegate.isTranslucentInterfaceEnabled ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow))
             RoundedRectangle(cornerRadius: TorrentCardLayout.cornerRadius, style: .continuous)
                 .fill(backgroundColor.opacity(0.28))
             RoundedRectangle(cornerRadius: TorrentCardLayout.cornerRadius, style: .continuous)

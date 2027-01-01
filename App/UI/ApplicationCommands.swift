@@ -38,6 +38,16 @@ struct ApplicationCommands: Commands {
             Button("menu.view.enter_full_screen") { }
                 .disabled(true)
         }
+        CommandGroup(after: .sidebar) {
+            Toggle("menu.view.translucent_interface", isOn: Binding(
+                get: { store.preferences.usesTranslucentInterface },
+                set: { newValue in
+                    store.preferences.usesTranslucentInterface = newValue
+                    ApplicationDelegate.setTranslucentInterface(newValue)
+                }
+            ))
+            .keyboardShortcut("t", modifiers: [.command, .option])
+        }
 
         #if DEBUG
         CommandMenu("settings.tab.debug") {

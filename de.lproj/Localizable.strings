@@ -910,3 +910,4 @@
 "sidebar.filter.stopped" = "Pausiert";
 "menu.create_torrent" = "Torrent erstellen…";
 "menu.settings" = "Einstellungen…";
+"menu.view.translucent_interface" = "Transparenter Modus";

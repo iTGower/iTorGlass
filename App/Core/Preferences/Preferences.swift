@@ -213,6 +213,7 @@ nonisolated struct Preferences: Equatable, Codable, Sendable {
     var animatesNumberChanges = true
     /// Statuses and the speed set in greys. See `setUsesMonochromeAppearance`.
     var usesMonochromeAppearance: Bool = false
+    var usesTranslucentInterface: Bool = true
     var localeOverride: LocaleOverride
     var showsUsageStatisticsNotice = false
     var hasCompletedOnboarding: Bool
@@ -322,6 +323,7 @@ extension Preferences {
         case hasAppliedSpeedColorsDefault
         case animatesNumberChanges
         case usesMonochromeAppearance
+        case usesTranslucentInterface
         case localeOverride
         case showsUsageStatisticsNotice
         case hasCompletedOnboarding
@@ -408,6 +410,7 @@ extension Preferences {
         let savedSpeedLocation = try container.decodeIfPresent(String.self, forKey: .speedDisplayLocation)
         speedDisplayLocation = savedSpeedLocation.flatMap(SpeedDisplayLocation.init(rawValue:)) ?? .window
         usesMonochromeAppearance = try container.decodeIfPresent(Bool.self, forKey: .usesMonochromeAppearance) ?? false
+        usesTranslucentInterface = try container.decodeIfPresent(Bool.self, forKey: .usesTranslucentInterface) ?? true
         let savedColorizesDownloadSpeed = try container.decodeIfPresent(Bool.self, forKey: .colorizesDownloadSpeed) ?? true
         if try container.decodeIfPresent(Bool.self, forKey: .hasAppliedSpeedColorsDefault) ?? false {
             colorizesDownloadSpeed = savedColorizesDownloadSpeed

@@ -899,3 +899,4 @@
 "sidebar.filter.stopped" = "已暂停";
 "menu.create_torrent" = "创建种子…";
 "menu.settings" = "设置…";
+"menu.view.translucent_interface" = "半透明界面";

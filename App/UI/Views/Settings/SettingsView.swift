@@ -65,12 +65,12 @@ struct SettingsView: View {
                 .tag(SettingsTab.debug)
             #endif
         }
-        .containerBackground(.regularMaterial, for: .window)
+        .containerBackground(store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow), for: .window)
         .toolbarBackground(.visible, for: .windowToolbar)
-        .toolbarBackground(.regularMaterial, for: .windowToolbar)
-        .containerBackground(.regularMaterial, for: .window)
+        .toolbarBackground(store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow), for: .windowToolbar)
+        .containerBackground(store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow), for: .window)
         .toolbarBackground(.visible, for: .windowToolbar)
-        .toolbarBackground(.regularMaterial, for: .windowToolbar)
+        .toolbarBackground(store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow), for: .windowToolbar)
         .background {
             SettingsWindowCloseReader {
                 selectedTab = .downloads

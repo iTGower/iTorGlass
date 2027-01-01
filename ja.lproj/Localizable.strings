@@ -899,3 +899,4 @@
 "sidebar.filter.stopped" = "一時停止";
 "menu.create_torrent" = "トレントを作成…";
 "menu.settings" = "設定…";
+"menu.view.translucent_interface" = "半透明インターフェース";

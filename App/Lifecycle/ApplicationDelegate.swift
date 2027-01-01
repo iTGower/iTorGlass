@@ -208,14 +208,32 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate, ObservableObje
         return true
     }
 
+    static var isTranslucentInterfaceEnabled: Bool {
+        if UserDefaults.standard.object(forKey: "itor.usesTranslucentInterface") == nil {
+            return true
+        }
+        return UserDefaults.standard.bool(forKey: "itor.usesTranslucentInterface")
+    }
+
     static func configureWindowChrome(_ window: NSWindow) {
-        guard !(window is NSSavePanel), !(window is NSPanel) else { return }
-        window.isOpaque = false
-        window.backgroundColor = NSColor.windowBackgroundColor.withAlphaComponent(0.01)
-        window.titlebarAppearsTransparent = true
+        guard !(window is NSSavePanel), !(window is NSPanel), window.level == .normal else { return }
+        let translucent = isTranslucentInterfaceEnabled
+        window.isOpaque = !translucent
+        window.backgroundColor = translucent
+            ? NSColor.windowBackgroundColor.withAlphaComponent(0.01)
+            : .windowBackgroundColor
+        window.titlebarAppearsTransparent = translucent
         if window.title == "iTor" {
             window.toolbarStyle = .unified
-            window.titlebarSeparatorStyle = .none
+            window.titlebarSeparatorStyle = translucent ? .none : .automatic
+        }
+    }
+
+    static func setTranslucentInterface(_ enabled: Bool) {
+        UserDefaults.standard.set(enabled, forKey: "itor.usesTranslucentInterface")
+        for window in NSApp.windows {
+            configureWindowChrome(window)
+            window.invalidateShadow()
         }
     }
 }

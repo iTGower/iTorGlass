@@ -252,7 +252,13 @@ struct MainWindowView: View {
                 .equatable()
         }
         }
-        .containerBackground(.regularMaterial, for: .window)
+        .containerBackground(
+            store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow),
+            for: .window
+        )
+        .onAppear {
+            ApplicationDelegate.setTranslucentInterface(store.preferences.usesTranslucentInterface)
+        }
         // Two listeners with one answer. The catcher lies over the content
         // and takes a drag before a system text field under it can; SwiftUI's
         // own drop stays for a drag that reaches the hosting view instead.
@@ -1108,7 +1114,7 @@ private struct TorrentInspectorSheet: View {
         }
         .frame(width: 640, height: 420)
         .scrollContentBackground(.hidden)
-        .background(.regularMaterial)
+        .background(store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow))
         .task(id: torrentID) {
             await reloadData()
             while !Task.isCancelled {
@@ -1486,7 +1492,7 @@ private struct CreateTorrentSheet: View {
         }
         .frame(width: 540, height: 530)
         .scrollContentBackground(.hidden)
-        .background(.regularMaterial)
+        .background(store.preferences.usesTranslucentInterface ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Colors.backgroundWindow))
     }
 
     private func pickSource(canChooseDirectories: Bool, canChooseFiles: Bool) {
